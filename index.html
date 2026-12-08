@@ -4,25 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Dashboard</title>
+<title>My Digital Bedroom</title>
 
 <style>
 :root {
-  --bg: #0c1020;
-  --panel: #151b30;
-  --text: #f3f4ff;
-  --muted: #929bb5;
-  --accent: #9875ff;
-  --border: #29304a;
-}
-
-.light {
-  --bg: #f0f2fa;
-  --panel: #ffffff;
-  --text: #20243a;
-  --muted: #737b91;
-  --accent: #7653dc;
-  --border: #e1e4ef;
+  --wall: #d8c6b5;
+  --floor: #98765e;
+  --accent: #a58b78;
+  --text: #40362f;
+  --glow: #ffe5a8;
 }
 
 * {
@@ -31,390 +21,782 @@
 
 body {
   margin: 0;
-  padding: 28px;
-  background: var(--bg);
-  color: var(--text);
+  background: #252b32;
+  color: white;
   font-family: Arial, sans-serif;
-  transition: 0.3s;
+  overflow-x: hidden;
+  min-height: 100vh;
 }
 
-.container {
-  max-width: 1150px;
-  margin: auto;
+body.night {
+  --wall: #414454;
+  --floor: #39313c;
+  --accent: #77718e;
+  --text: #ece8ed;
+  --glow: #b6a8ff;
 }
 
 header {
+  position: relative;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
+  padding: 20px 30px;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: var(--accent);
+header h2 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 9px;
-  padding: 11px 16px;
-  background: var(--accent);
+header button {
+  background: #ffffff20;
   color: white;
-  font-weight: bold;
-}
-
-button:hover {
-  opacity: 0.85;
-}
-
-.hero {
-  background: linear-gradient(120deg, #272044, #49317d);
-  padding: 35px;
+  border: 1px solid #ffffff40;
+  padding: 10px 16px;
   border-radius: 20px;
-  margin-bottom: 24px;
-  color: white;
+  cursor: pointer;
 }
 
-.hero h1 {
-  font-size: 34px;
-  margin: 8px 0;
+.intro {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  margin: 5px 0 10px;
 }
 
-.hero p {
-  color: #d4c9ff;
+.intro h1 {
+  font-weight: 400;
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 5px;
 }
 
-.clock {
-  font-size: 38px;
-  font-weight: bold;
-  margin-top: 18px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  min-width: 0;
-}
-
-.panel h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
-
-.muted {
-  color: var(--muted);
+.intro p {
+  color: #d1c9c1;
   font-size: 13px;
 }
 
-.search {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-}
+/* ROOM */
 
-input, textarea {
+.room-wrapper {
   width: 100%;
-  padding: 12px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  font: inherit;
+  display: flex;
+  justify-content: center;
+  padding: 10px 15px 50px;
+  perspective: 1100px;
 }
 
-input:focus, textarea:focus {
-  border-color: var(--accent);
+.room {
+  position: relative;
+  width: 900px;
+  height: 540px;
+  max-width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-5deg);
+  transition: transform .5s;
 }
 
-.shortcuts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+.back-wall {
+  position: absolute;
+  inset: 0 0 125px 0;
+  background: var(--wall);
+  border: 7px solid #00000010;
+  box-shadow: inset 0 0 80px #00000012;
+  transition: background .5s;
 }
 
-.shortcut {
-  display: block;
-  padding: 15px;
+.side-wall {
+  position: absolute;
+  right: -90px;
+  top: 0;
+  width: 90px;
+  height: 415px;
+  background: #bba995;
+  transform: skewY(-12deg);
+  transform-origin: left;
+  filter: brightness(.85);
+}
+
+.floor {
+  position: absolute;
+  left: -35px;
+  bottom: 0;
+  width: calc(100% + 70px);
+  height: 140px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 110px,
+      #0000000c 111px 113px
+    ),
+    linear-gradient(180deg, var(--floor), #765943);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+  transition: background .5s;
+}
+
+/* WINDOW */
+
+.window {
+  position: absolute;
+  top: 45px;
+  left: 90px;
+  width: 205px;
+  height: 150px;
+  background: linear-gradient(150deg, #a9cbd9, #e9d7ae);
+  border: 12px solid #f0e8d9;
+  box-shadow: 5px 8px 0 #00000018;
+  overflow: hidden;
+  transition: background .5s;
+}
+
+.window::before {
+  content: "";
+  position: absolute;
+  left: 48%;
+  top: 0;
+  height: 100%;
+  width: 6px;
+  background: #f0e8d9;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  top: 48%;
+  width: 100%;
+  height: 6px;
+  background: #f0e8d9;
+}
+
+.sun {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffe9a2;
+  right: 25px;
+  top: 15px;
+  box-shadow: 0 0 35px #ffe9a2;
+}
+
+body.night .window {
+  background: linear-gradient(140deg, #17223e, #535276);
+}
+
+body.night .sun {
+  background: #f4f1d5;
+  box-shadow: 0 0 25px #fff;
+}
+
+/* PICTURES */
+
+.picture {
+  position: absolute;
+  top: 55px;
+  right: 130px;
+  width: 110px;
+  height: 90px;
+  background: #f2e6d6;
+  padding: 8px;
+  box-shadow: 3px 5px 8px #00000020;
+  transform: rotate(3deg);
+}
+
+.picture-art {
+  height: 100%;
+  background: linear-gradient(150deg, #8da49a 40%, #d8c0a2 41%);
+}
+
+/* BED */
+
+.bed {
+  position: absolute;
+  bottom: 65px;
+  left: 70px;
+  width: 300px;
+  height: 125px;
+  transform: skewY(-5deg);
+}
+
+.bed-base {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45px;
+  background: #795c49;
+  border-radius: 5px;
+  box-shadow: 8px 12px 15px #00000025;
+}
+
+.mattress {
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+  height: 75px;
+  background: #eee5d8;
+  border-radius: 12px 12px 5px 5px;
+  box-shadow: inset 0 -8px #d2c2b0;
+}
+
+.blanket {
+  position: absolute;
+  right: 0;
+  bottom: 36px;
+  width: 65%;
+  height: 60px;
+  background: #879b89;
+  border-radius: 5px 12px 5px 5px;
+}
+
+.pillow {
+  position: absolute;
+  left: 20px;
+  bottom: 75px;
+  width: 90px;
+  height: 35px;
+  background: #fffaf0;
   border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  text-decoration: none;
+}
+
+/* RUG */
+
+.rug {
+  position: absolute;
+  bottom: 12px;
+  left: 285px;
+  width: 330px;
+  height: 100px;
+  background: #c7aa92;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  opacity: .9;
+  box-shadow: inset 0 0 0 7px #ffffff30;
+}
+
+/* DESK */
+
+.desk {
+  position: absolute;
+  right: 65px;
+  bottom: 72px;
+  width: 340px;
+  height: 140px;
+}
+
+.desk-top {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 23px;
+  background: #78543d;
+  border-radius: 5px;
+  box-shadow: 4px 8px 12px #00000025;
+}
+
+.desk-leg {
+  position: absolute;
+  top: 20px;
+  width: 13px;
+  height: 115px;
+  background: #614632;
+}
+
+.desk-leg.left { left: 15px; }
+.desk-leg.right { right: 15px; }
+
+/* COMPUTER */
+
+.computer {
+  position: absolute;
+  top: -83px;
+  left: 95px;
+  width: 130px;
+  height: 80px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.computer:hover {
+  transform: translateY(-5px);
+}
+
+.monitor {
+  width: 130px;
+  height: 76px;
+  background: #262a32;
+  border: 6px solid #383b40;
+  border-radius: 7px;
+  box-shadow: 0 5px 15px #00000030;
+  padding: 5px;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(130deg, #697b86, #b5a2b8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 11px;
   text-align: center;
-  border: 1px solid var(--border);
 }
 
-.shortcut:hover {
-  border-color: var(--accent);
+.stand {
+  margin: auto;
+  width: 30px;
+  height: 13px;
+  background: #555;
 }
 
-.shortcut span {
+.base {
+  margin: auto;
+  width: 55px;
+  height: 5px;
+  background: #555;
+  border-radius: 50%;
+}
+
+/* LAMP */
+
+.lamp {
+  position: absolute;
+  top: -65px;
+  right: 35px;
+  width: 55px;
+  height: 70px;
+  cursor: pointer;
+}
+
+.lamp-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55px;
+  height: 34px;
+  background: #d7bd8d;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 0 10px #ffe3a0);
+}
+
+.lamp-stem {
+  position: absolute;
+  bottom: 0;
+  left: 25px;
+  width: 6px;
+  height: 40px;
+  background: #80694f;
+}
+
+.lamp-base {
+  position: absolute;
+  bottom: 0;
+  left: 13px;
+  width: 30px;
+  height: 7px;
+  background: #80694f;
+  border-radius: 50%;
+}
+
+body.lights-off .lamp-shade {
+  background: #68605c;
+  filter: none;
+}
+
+/* BOOKSHELF */
+
+.shelf {
+  position: absolute;
+  left: 410px;
+  top: 45px;
+  width: 105px;
+  height: 190px;
+  background: #87664e;
+  box-shadow: 5px 7px 12px #00000020;
+}
+
+.shelf::before, .shelf::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #624833;
+}
+
+.shelf::before { top: 60px; }
+.shelf::after { top: 125px; }
+
+.books {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  height: 50px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+}
+
+.book {
+  width: 14px;
+  height: 43px;
+  border-radius: 2px;
+  background: #9a7771;
+}
+
+.book:nth-child(2) { height: 35px; background: #d4b88f; }
+.book:nth-child(3) { height: 48px; background: #758a7a; }
+.book:nth-child(4) { height: 39px; background: #9b8eac; }
+
+/* CLICKABLE NOTEBOOK */
+
+.notebook {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  width: 50px;
+  height: 12px;
+  background: #d8c2a3;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 2px 3px 3px #00000030;
+}
+
+/* PLANT */
+
+.plant {
+  position: absolute;
+  right: 35px;
+  bottom: 125px;
+  width: 45px;
+  height: 65px;
+}
+
+.pot {
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  height: 30px;
+  background: #b77d60;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+
+.leaf {
+  position: absolute;
+  bottom: 25px;
+  left: 12px;
+  width: 15px;
+  height: 35px;
+  background: #657f66;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg);
+}
+
+.leaf.two {
+  left: 25px;
+  transform: rotate(35deg);
+  height: 29px;
+}
+
+/* INTERACTION */
+
+.object-label {
+  position: absolute;
+  bottom: -23px;
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  font-size: 11px;
+  text-shadow: 1px 2px 3px #000;
+  opacity: 0;
+  transition: .2s;
+  pointer-events: none;
+}
+
+.computer:hover .object-label,
+.notebook:hover .object-label,
+.lamp:hover .object-label {
+  opacity: 1;
+}
+
+/* POPUP PANEL */
+
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: #00000080;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup-content {
+  background: #f4efe7;
+  color: #40372e;
+  width: 420px;
+  max-width: 100%;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px #00000050;
+}
+
+.popup-content h2 {
+  font-weight: 500;
+  margin-top: 0;
+}
+
+.popup-content input,
+.popup-content textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d8cec0;
+  border-radius: 7px;
+  margin: 8px 0;
+  font: inherit;
+  color: #40372e;
+  background: white;
+}
+
+.popup-content textarea {
+  min-height: 120px;
+}
+
+.popup-content button {
+  background: #827765;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.popup-content .close {
+  float: right;
+  background: #ddd4c8;
+  color: #40372e;
+  margin-top: -8px;
+}
+
+.popup-content a {
   display: block;
-  font-size: 25px;
-  margin-bottom: 8px;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 7px;
+  background: #e9e1d6;
+  color: #40372e;
+  text-decoration: none;
 }
 
-.todo-row {
+.popup-content a:hover {
+  background: #ddd1c0;
+}
+
+.task-item {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
-}
-
-#tasks {
-  padding: 0;
-  list-style: none;
-}
-
-#tasks li {
-  display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  margin: 10px 0;
 }
 
-#tasks li span {
+.task-item span {
   flex: 1;
-  overflow-wrap: anywhere;
 }
 
-#tasks li.done span {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-.delete {
-  background: #dc5367;
-  padding: 6px 10px;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 130px;
-}
-
-.quote {
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  margin: 35px 0 10px;
-  font-size: 12px;
-}
-
-@media(max-width: 800px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 550px) {
-  body {
-    padding: 15px;
+@media(max-width: 700px) {
+  .room-wrapper {
+    overflow-x: auto;
+    justify-content: flex-start;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 23px;
-  }
-
-  .hero h1 {
-    font-size: 27px;
+  .room {
+    min-width: 700px;
+    transform: scale(.8);
+    transform-origin: top left;
+    margin-bottom: -100px;
   }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
 <header>
-  <div class="logo">✦ MY DASHBOARD</div>
-  <button onclick="toggleTheme()" id="themeBtn">
-    ☀️ Light mode
+  <h2>MY LITTLE WORLD</h2>
+  <button onclick="toggleNight()" id="nightButton">
+    ☾ Night mode
   </button>
 </header>
 
-<section class="hero">
-  <p id="greeting">WELCOME BACK</p>
-  <h1>Welcome to your dashboard.</h1>
+<div class="intro">
+  <h1>Welcome to my room.</h1>
   <p id="date"></p>
-  <div class="clock" id="clock">00:00:00</div>
-</section>
+</div>
 
-<div class="grid">
+<div class="room-wrapper">
+<div class="room">
 
-  <!-- SEARCH -->
-  <section class="panel">
-    <h2>🔎 Search the web</h2>
-    <p class="muted">What are you looking for?</p>
-    <form class="search" onsubmit="searchGoogle(event)">
-      <input id="searchInput" placeholder="Search Google...">
-      <button type="submit">Go</button>
-    </form>
-  </section>
+  <div class="back-wall"></div>
+  <div class="side-wall"></div>
+  <div class="floor"></div>
 
-  <!-- SHORTCUTS -->
-  <section class="panel">
-    <h2>🚀 Quick links</h2>
-    <div class="shortcuts">
-      <a class="shortcut" href="https://www.roblox.com/" target="_blank">
-        <span>🎮</span>Roblox
-      </a>
-      <a class="shortcut" href="https://www.youtube.com/" target="_blank">
-        <span>▶️</span>YouTube
-      </a>
-      <a class="shortcut" href="https://github.com/" target="_blank">
-        <span>💻</span>GitHub
-      </a>
-      <a class="shortcut" href="https://www.google.com/" target="_blank">
-        <span>🌐</span>Google
-      </a>
+  <div class="window">
+    <div class="sun"></div>
+  </div>
+
+  <div class="picture">
+    <div class="picture-art"></div>
+  </div>
+
+  <div class="shelf">
+    <div class="books">
+      <div class="book"></div>
+      <div class="book"></div>
+      <div class="book"></div>
+      <div class="book"></div>
     </div>
-  </section>
+  </div>
 
-  <!-- TO DO -->
-  <section class="panel">
-    <h2>✅ To-do list</h2>
-    <div class="todo-row">
+  <div class="rug"></div>
+
+  <div class="bed">
+    <div class="bed-base"></div>
+    <div class="mattress"></div>
+    <div class="blanket"></div>
+    <div class="pillow"></div>
+  </div>
+
+  <div class="desk">
+    <div class="desk-top"></div>
+    <div class="desk-leg left"></div>
+    <div class="desk-leg right"></div>
+
+    <div class="computer" onclick="openPopup('computer')">
+      <div class="monitor">
+        <div class="screen">MY DESKTOP</div>
+      </div>
+      <div class="stand"></div>
+      <div class="base"></div>
+      <div class="object-label">Computer</div>
+    </div>
+
+    <div class="lamp" onclick="toggleLights()">
+      <div class="lamp-shade"></div>
+      <div class="lamp-stem"></div>
+      <div class="lamp-base"></div>
+      <div class="object-label">Lamp</div>
+    </div>
+
+    <div class="notebook" onclick="openPopup('notes')">
+      <div class="object-label">Notebook</div>
+    </div>
+  </div>
+
+  <div class="plant">
+    <div class="leaf"></div>
+    <div class="leaf two"></div>
+    <div class="pot"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- COMPUTER WINDOW -->
+<div class="popup" id="computer">
+  <div class="popup-content">
+    <button class="close" onclick="closePopup('computer')">✕</button>
+    <h2>My computer</h2>
+    <p>A few places I like visiting.</p>
+
+    <a href="https://www.youtube.com/" target="_blank">▶ YouTube</a>
+    <a href="https://www.google.com/" target="_blank">◎ Google</a>
+    <a href="https://github.com/" target="_blank">⌘ GitHub</a>
+    <a href="https://www.wikipedia.org/" target="_blank">W Wikipedia</a>
+  </div>
+</div>
+
+<!-- NOTES WINDOW -->
+<div class="popup" id="notes">
+  <div class="popup-content">
+    <button class="close" onclick="closePopup('notes')">✕</button>
+    <h2>My notebook</h2>
+    <p>Write down whatever is on your mind.</p>
+    <textarea id="noteText" placeholder="Start writing..."></textarea>
+    <button onclick="saveNotes()">Save notes</button>
+    <p id="savedMessage"></p>
+  </div>
+</div>
+
+<!-- TASK WINDOW -->
+<div class="popup" id="tasks">
+  <div class="popup-content">
+    <button class="close" onclick="closePopup('tasks')">✕</button>
+    <h2>My little to-do list</h2>
+    <div style="display:flex;gap:7px">
       <input id="taskInput" placeholder="Add a task...">
       <button onclick="addTask()">+</button>
     </div>
-    <ul id="tasks"></ul>
-    <p class="muted" id="taskCount">0 tasks</p>
-  </section>
-
-  <!-- NOTES -->
-  <section class="panel">
-    <h2>📝 My notes</h2>
-    <p class="muted">Your notes are saved automatically.</p>
-    <textarea id="notes" placeholder="Write something here..."></textarea>
-  </section>
-
-  <!-- MOTIVATION -->
-  <section class="panel">
-    <h2>💡 Daily inspiration</h2>
-    <p class="quote" id="quote">
-      Great things start with small steps.
-    </p>
-    <button onclick="newQuote()">New quote ↻</button>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="panel">
-    <h2>📊 Dashboard status</h2>
-    <p>🟢 Website running</p>
-    <p>💾 Notes saved locally</p>
-    <p>📅 <span id="day"></span></p>
-    <p class="muted">Your personal space on the internet.</p>
-  </section>
-
-</div>
-
-<footer>
-  MY DASHBOARD · MADE WITH HTML, CSS & JAVASCRIPT
-</footer>
-
+    <div id="taskList"></div>
+  </div>
 </div>
 
 <script>
 
-// CLOCK
-function updateClock() {
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString();
-
+// DATE
+function updateDate() {
   document.getElementById("date").textContent =
-    now.toLocaleDateString(undefined, {
+    new Date().toLocaleDateString(undefined, {
       weekday: "long",
-      year: "numeric",
+      day: "numeric",
       month: "long",
-      day: "numeric"
+      year: "numeric"
     });
+}
+updateDate();
 
-  document.getElementById("day").textContent =
-    now.toLocaleDateString(undefined, {
-      weekday: "long"
-    });
 
-  const hour = now.getHours();
-
-  document.getElementById("greeting").textContent =
-    hour < 12 ? "GOOD MORNING" :
-    hour < 18 ? "GOOD AFTERNOON" :
-    "GOOD EVENING";
+// OPEN AND CLOSE WINDOWS
+function openPopup(id) {
+  document.getElementById(id).classList.add("show");
 }
 
-updateClock();
-setInterval(updateClock, 1000);
-
-
-// GOOGLE SEARCH
-function searchGoogle(event) {
-  event.preventDefault();
-
-  const query =
-    document.getElementById("searchInput").value.trim();
-
-  if (query) {
-    window.open(
-      "https://www.google.com/search?q=" +
-      encodeURIComponent(query),
-      "_blank"
-    );
-  }
+function closePopup(id) {
+  document.getElementById(id).classList.remove("show");
 }
 
 
-// DARK AND LIGHT MODE
-function toggleTheme() {
-  document.body.classList.toggle("light");
+// COMPUTER
+// The task list can also be opened from the computer.
+document.querySelector(".screen").addEventListener("contextmenu", e => {
+  e.preventDefault();
+  openPopup("tasks");
+});
 
-  const isLight =
-    document.body.classList.contains("light");
 
-  localStorage.setItem("theme", isLight ? "light" : "dark");
+// NOTES
+const noteText = document.getElementById("noteText");
 
-  document.getElementById("themeBtn").textContent =
-    isLight ? "🌙 Dark mode" : "☀️ Light mode";
+noteText.value = localStorage.getItem("bedroomNotes") || "";
+
+function saveNotes() {
+  localStorage.setItem("bedroomNotes", noteText.value);
+  document.getElementById("savedMessage").textContent =
+    "Saved! Your notes are stored.";
 }
 
-if (localStorage.getItem("theme") === "light") {
-  document.body.classList.add("light");
-  document.getElementById("themeBtn").textContent =
-    "🌙 Dark mode";
-}
 
-
-// TO DO LIST
-let tasks = JSON.parse(
-  localStorage.getItem("tasks") || "[]"
+// TASKS
+let taskData = JSON.parse(
+  localStorage.getItem("bedroomTasks") || "[]"
 );
-
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-  renderTasks();
-}
 
 function addTask() {
   const input = document.getElementById("taskInput");
@@ -422,23 +804,23 @@ function addTask() {
 
   if (!value) return;
 
-  tasks.push({
-    text: value,
-    done: false
-  });
-
+  taskData.push({ text: value, done: false });
   input.value = "";
   saveTasks();
 }
 
+function saveTasks() {
+  localStorage.setItem("bedroomTasks", JSON.stringify(taskData));
+  renderTasks();
+}
+
 function renderTasks() {
-  const list = document.getElementById("tasks");
+  const list = document.getElementById("taskList");
   list.innerHTML = "";
 
-  tasks.forEach((task, index) => {
-    const li = document.createElement("li");
-
-    if (task.done) li.classList.add("done");
+  taskData.forEach((task, i) => {
+    const row = document.createElement("div");
+    row.className = "task-item";
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -446,76 +828,53 @@ function renderTasks() {
     checkbox.style.width = "auto";
 
     checkbox.onchange = () => {
-      tasks[index].done = checkbox.checked;
+      taskData[i].done = checkbox.checked;
       saveTasks();
     };
 
     const span = document.createElement("span");
     span.textContent = task.text;
 
-    const remove = document.createElement("button");
-    remove.textContent = "×";
-    remove.className = "delete";
+    if (task.done) span.style.textDecoration = "line-through";
 
-    remove.onclick = () => {
-      tasks.splice(index, 1);
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.onclick = () => {
+      taskData.splice(i, 1);
       saveTasks();
     };
 
-    li.append(checkbox, span, remove);
-    list.appendChild(li);
+    row.append(checkbox, span, del);
+    list.appendChild(row);
   });
-
-  document.getElementById("taskCount").textContent =
-    tasks.filter(t => !t.done).length + " tasks remaining";
 }
 
 renderTasks();
 
 document.getElementById("taskInput").addEventListener(
-  "keydown",
-  event => {
-    if (event.key === "Enter") addTask();
+  "keydown", e => {
+    if (e.key === "Enter") addTask();
   }
 );
 
 
-// NOTES
-const notes = document.getElementById("notes");
+// NIGHT MODE
+function toggleNight() {
+  document.body.classList.toggle("night");
 
-notes.value = localStorage.getItem("myNotes") || "";
+  const night = document.body.classList.contains("night");
 
-notes.addEventListener("input", () => {
-  localStorage.setItem("myNotes", notes.value);
-});
+  document.getElementById("nightButton").textContent =
+    night ? "☀ Day mode" : "☾ Night mode";
+}
 
 
-// RANDOM QUOTES
-const quotes = [
-  "Great things start with small steps.",
-  "Your only limit is your imagination.",
-  "Make today count.",
-  "Progress is better than perfection.",
-  "Every expert was once a beginner.",
-  "Dream big. Start small. Keep going.",
-  "Create something worth remembering.",
-  "The best time to start is now."
-];
-
-function newQuote() {
-  const current = document.getElementById("quote").textContent;
-
-  let next;
-
-  do {
-    next = quotes[Math.floor(Math.random() * quotes.length)];
-  } while (next === current);
-
-  document.getElementById("quote").textContent = next;
+// LAMP
+function toggleLights() {
+  document.body.classList.toggle("lights-off");
 }
 
 </script>
+
 </body>
 </html>
-
-
