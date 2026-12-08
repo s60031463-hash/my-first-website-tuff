@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard</title>
+
+<style>
+:root {
+  --bg: #0c1020;
+  --panel: #151b30;
+  --text: #f3f4ff;
+  --muted: #929bb5;
+  --accent: #9875ff;
+  --border: #29304a;
+}
+
+.light {
+  --bg: #f0f2fa;
+  --panel: #ffffff;
+  --text: #20243a;
+  --muted: #737b91;
+  --accent: #7653dc;
+  --border: #e1e4ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.hero {
+  background: linear-gradient(120deg, #272044, #49317d);
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.hero p {
+  color: #d4c9ff;
+}
+
+.clock {
+  font-size: 38px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  font: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.shortcut {
+  display: block;
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.shortcut:hover {
+  border-color: var(--accent);
+}
+
+.shortcut span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.todo-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#tasks {
+  padding: 0;
+  list-style: none;
+}
+
+#tasks li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#tasks li span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+#tasks li.done span {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.delete {
+  background: #dc5367;
+  padding: 6px 10px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.quote {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  margin: 35px 0 10px;
+  font-size: 12px;
+}
+
+@media(max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  body {
+    padding: 15px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 23px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">✦ MY DASHBOARD</div>
+  <button onclick="toggleTheme()" id="themeBtn">
+    ☀️ Light mode
+  </button>
+</header>
+
+<section class="hero">
+  <p id="greeting">WELCOME BACK</p>
+  <h1>Welcome to your dashboard.</h1>
+  <p id="date"></p>
+  <div class="clock" id="clock">00:00:00</div>
+</section>
+
+<div class="grid">
+
+  <!-- SEARCH -->
+  <section class="panel">
+    <h2>🔎 Search the web</h2>
+    <p class="muted">What are you looking for?</p>
+    <form class="search" onsubmit="searchGoogle(event)">
+      <input id="searchInput" placeholder="Search Google...">
+      <button type="submit">Go</button>
+    </form>
+  </section>
+
+  <!-- SHORTCUTS -->
+  <section class="panel">
+    <h2>🚀 Quick links</h2>
+    <div class="shortcuts">
+      <a class="shortcut" href="https://www.roblox.com/" target="_blank">
+        <span>🎮</span>Roblox
+      </a>
+      <a class="shortcut" href="https://www.youtube.com/" target="_blank">
+        <span>▶️</span>YouTube
+      </a>
+      <a class="shortcut" href="https://github.com/" target="_blank">
+        <span>💻</span>GitHub
+      </a>
+      <a class="shortcut" href="https://www.google.com/" target="_blank">
+        <span>🌐</span>Google
+      </a>
+    </div>
+  </section>
+
+  <!-- TO DO -->
+  <section class="panel">
+    <h2>✅ To-do list</h2>
+    <div class="todo-row">
+      <input id="taskInput" placeholder="Add a task...">
+      <button onclick="addTask()">+</button>
+    </div>
+    <ul id="tasks"></ul>
+    <p class="muted" id="taskCount">0 tasks</p>
+  </section>
+
+  <!-- NOTES -->
+  <section class="panel">
+    <h2>📝 My notes</h2>
+    <p class="muted">Your notes are saved automatically.</p>
+    <textarea id="notes" placeholder="Write something here..."></textarea>
+  </section>
+
+  <!-- MOTIVATION -->
+  <section class="panel">
+    <h2>💡 Daily inspiration</h2>
+    <p class="quote" id="quote">
+      Great things start with small steps.
+    </p>
+    <button onclick="newQuote()">New quote ↻</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="panel">
+    <h2>📊 Dashboard status</h2>
+    <p>🟢 Website running</p>
+    <p>💾 Notes saved locally</p>
+    <p>📅 <span id="day"></span></p>
+    <p class="muted">Your personal space on the internet.</p>
+  </section>
+
+</div>
+
+<footer>
+  MY DASHBOARD · MADE WITH HTML, CSS & JAVASCRIPT
+</footer>
+
+</div>
+
+<script>
+
+// CLOCK
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString();
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+  document.getElementById("day").textContent =
+    now.toLocaleDateString(undefined, {
+      weekday: "long"
+    });
+
+  const hour = now.getHours();
+
+  document.getElementById("greeting").textContent =
+    hour < 12 ? "GOOD MORNING" :
+    hour < 18 ? "GOOD AFTERNOON" :
+    "GOOD EVENING";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// GOOGLE SEARCH
+function searchGoogle(event) {
+  event.preventDefault();
+
+  const query =
+    document.getElementById("searchInput").value.trim();
+
+  if (query) {
+    window.open(
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(query),
+      "_blank"
+    );
+  }
+}
+
+
+// DARK AND LIGHT MODE
+function toggleTheme() {
+  document.body.classList.toggle("light");
+
+  const isLight =
+    document.body.classList.contains("light");
+
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+
+  document.getElementById("themeBtn").textContent =
+    isLight ? "🌙 Dark mode" : "☀️ Light mode";
+}
+
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light");
+  document.getElementById("themeBtn").textContent =
+    "🌙 Dark mode";
+}
+
+
+// TO DO LIST
+let tasks = JSON.parse(
+  localStorage.getItem("tasks") || "[]"
+);
+
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTasks();
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  tasks.push({
+    text: value,
+    done: false
+  });
+
+  input.value = "";
+  saveTasks();
+}
+
+function renderTasks() {
+  const list = document.getElementById("tasks");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const li = document.createElement("li");
+
+    if (task.done) li.classList.add("done");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.style.width = "auto";
+
+    checkbox.onchange = () => {
+      tasks[index].done = checkbox.checked;
+      saveTasks();
+    };
+
+    const span = document.createElement("span");
+    span.textContent = task.text;
+
+    const remove = document.createElement("button");
+    remove.textContent = "×";
+    remove.className = "delete";
+
+    remove.onclick = () => {
+      tasks.splice(index, 1);
+      saveTasks();
+    };
+
+    li.append(checkbox, span, remove);
+    list.appendChild(li);
+  });
+
+  document.getElementById("taskCount").textContent =
+    tasks.filter(t => !t.done).length + " tasks remaining";
+}
+
+renderTasks();
+
+document.getElementById("taskInput").addEventListener(
+  "keydown",
+  event => {
+    if (event.key === "Enter") addTask();
+  }
+);
+
+
+// NOTES
+const notes = document.getElementById("notes");
+
+notes.value = localStorage.getItem("myNotes") || "";
+
+notes.addEventListener("input", () => {
+  localStorage.setItem("myNotes", notes.value);
+});
+
+
+// RANDOM QUOTES
+const quotes = [
+  "Great things start with small steps.",
+  "Your only limit is your imagination.",
+  "Make today count.",
+  "Progress is better than perfection.",
+  "Every expert was once a beginner.",
+  "Dream big. Start small. Keep going.",
+  "Create something worth remembering.",
+  "The best time to start is now."
+];
+
+function newQuote() {
+  const current = document.getElementById("quote").textContent;
+
+  let next;
+
+  do {
+    next = quotes[Math.floor(Math.random() * quotes.length)];
+  } while (next === current);
+
+  document.getElementById("quote").textContent = next;
+}
+
+</script>
+</body>
+</html>
