@@ -1,945 +1,314 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S Interface</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubble – First-Person Demolition</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700&display=swap');
-
-:root {
-  --cyan: #00eaff;
-  --blue: #087bff;
-  --bg: #020914;
-  --panel: rgba(3, 15, 32, .88);
-  --border: rgba(0, 225, 255, .48);
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  height: 100vh;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 55%, #06274a 0%, #031426 35%, #010711 75%);
-  color: #a8faff;
-  font-family: 'Share Tech Mono', monospace;
-}
-
-body:after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .13;
-  background: repeating-linear-gradient(
-    transparent 0px, transparent 3px,
-    rgba(0,220,255,.08) 4px
-  );
-  z-index: 10;
-}
-
-.topbar {
-  position: absolute;
-  top: 10px;
-  left: 20px;
-  right: 20px;
-  display: flex;
-  justify-content: space-between;
-  z-index: 5;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.logo {
-  color: var(--cyan);
-  text-shadow: 0 0 12px var(--cyan);
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-}
-
-.small-btn {
-  background: rgba(0,20,40,.8);
-  border: 1px solid var(--border);
-  color: var(--cyan);
-  padding: 8px 14px;
-  font: inherit;
-  cursor: pointer;
-}
-
-.small-btn:hover {
-  background: rgba(0,220,255,.15);
-}
-
-.layout {
-  position: absolute;
-  inset: 35px 20px 15px;
-  display: grid;
-  grid-template-columns: 294px minmax(300px, 1fr) 294px;
-  gap: 16px;
-}
-
-.left {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 2;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 0 16px rgba(0,220,255,.07),
-              inset 0 0 15px rgba(0,100,255,.05);
-  position: relative;
-}
-
-.panel:before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 20px;
-  height: 9px;
-  border-top: 1px solid var(--cyan);
-  border-right: 1px solid var(--cyan);
-  border-radius: 0 10px 0 0;
-}
-
-.panel-title {
-  font-size: 10px;
-  color: var(--cyan);
-  letter-spacing: 1px;
-  margin-bottom: 17px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--cyan);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--cyan);
-  margin-right: 7px;
-}
-
-.tag {
-  border: 1px solid rgba(0,230,255,.3);
-  background: rgba(0,220,255,.08);
-  padding: 3px 6px;
-  font-size: 8px;
-}
-
-.clock {
-  font-size: 20px;
-  font-family: Orbitron;
-  color: #c5fbff;
-  margin: 9px 0;
-}
-
-.sub {
-  font-size: 9px;
-  color: #558b9e;
-}
-
-.status-circle {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--cyan);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 15px rgba(0,220,255,.25);
-}
-
-.status-circle:after {
-  content: "";
-  width: 15px;
-  height: 15px;
-  background: var(--cyan);
-  border-radius: 50%;
-  box-shadow: 0 0 15px var(--cyan);
-}
-
-.timestamp-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.metric {
-  background: rgba(10,30,52,.7);
-  padding: 10px;
-  border: 1px solid rgba(0,180,255,.13);
-  border-radius: 7px;
-  margin-bottom: 8px;
-}
-
-.metric-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  color: #55b4c8;
-}
-
-.metric strong {
-  font-family: Orbitron;
-  font-size: 12px;
-  color: #a3ffff;
-}
-
-.bar {
-  height: 4px;
-  background: #11263c;
-  margin-top: 9px;
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #007dff, #00faff);
-  box-shadow: 0 0 10px var(--cyan);
-  transition: width 1s;
-}
-
-.env-row {
-  display: flex;
-  justify-content: space-between;
-  margin: 10px 0;
-  font-size: 9px;
-}
-
-.env-row span:first-child { color: #48a5b9; }
-.env-row span:last-child { color: #c7faff; }
-
-.center {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-}
-
-.transmission {
-  position: absolute;
-  top: 15px;
-  width: min(370px, 90%);
-  padding: 17px;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(1,8,22,.85);
-  box-shadow: 0 0 20px rgba(0,220,255,.12);
-  z-index: 2;
-}
-
-.transmission small {
-  display: block;
-  color: #3eafc4;
-  font-size: 8px;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-#transmissionText {
-  font-size: 14px;
-  color: #d2fbff;
-}
-
-.core-area {
-  position: absolute;
-  inset: 110px 0 85px;
-  display: grid;
-  place-items: center;
-}
-
-canvas {
-  width: 100%;
-  height: 100%;
-  max-width: 650px;
-}
-
-.mic-area {
-  position: absolute;
-  bottom: 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-}
-
-.mic {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 2px solid #00eaff;
-  background: radial-gradient(circle, #0c4b66, #021323);
-  color: var(--cyan);
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 0 12px var(--cyan),
-              0 0 35px rgba(0,220,255,.35),
-              inset 0 0 15px rgba(0,220,255,.4);
-  transition: .25s;
-}
-
-.mic:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 35px var(--cyan);
-}
-
-.mic.listening {
-  background: #075d72;
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 45px #00eaff,
-                0 0 80px rgba(0,220,255,.6);
-  }
-}
-
-.mic-label {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #48b8ca;
-}
-
-.right {
-  min-width: 0;
-  z-index: 2;
-}
-
-.terminal {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.logs {
-  flex: 1;
-  overflow-y: auto;
-  padding-right: 3px;
-}
-
-.log {
-  background: rgba(10,32,52,.75);
-  border: 1px solid rgba(0,210,255,.22);
-  border-radius: 8px;
-  padding: 11px;
-  margin-bottom: 9px;
-  font-size: 10px;
-  line-height: 1.7;
-  color: #b5e5ed;
-  overflow-wrap: anywhere;
-}
-
-.log.user {
-  background: rgba(20,30,54,.85);
-  border-color: rgba(120,140,255,.2);
-}
-
-.log-head {
-  display: flex;
-  justify-content: space-between;
-  color: var(--cyan);
-  font-size: 8px;
-  margin-bottom: 6px;
-}
-
-.log.user .log-head { color: #a6b5ff; }
-
-.command-area {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(400px, 95%);
-  display: flex;
-  gap: 6px;
-}
-
-.command-area input {
-  min-width: 0;
-  flex: 1;
-  background: rgba(2,15,30,.95);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  color: white;
-  padding: 12px;
-  outline: none;
-  font-family: inherit;
-  font-size: 11px;
-}
-
-.command-area button {
-  background: #06334a;
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
-  padding: 0 14px;
-  cursor: pointer;
-}
-
-@media(max-width: 850px) {
-  body { overflow: auto; height: auto; min-height: 100vh; }
-  .layout {
-    position: relative;
-    inset: auto;
-    padding: 60px 12px 20px;
-    display: flex;
-    flex-direction: column;
-  }
-  .center { height: 480px; order: -1; }
-  .core-area { inset: 100px 0 80px; }
-  .mic-area { bottom: 0; }
-  .right { height: 350px; }
-  .left { display: grid; grid-template-columns: 1fr 1fr; }
-  .command-area { bottom: 5px; }
-}
+  :root { --ink:#1d2328; --yellow:#f2b705; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--ink); color:#fff; font-family:'Barlow Condensed','Arial Narrow',sans-serif; user-select:none; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 4px #000b; }
+  .stats { position:absolute; top:12px; left:18px; font-size:24px; display:flex; gap:26px; }
+  .stats b { color:var(--yellow); font-size:36px; }
+  #menuBtn { position:absolute; top:12px; right:16px; pointer-events:auto; font-size:20px; padding:4px 14px; background:#1d2328cc; }
+  #menuBtn:hover { border-color:var(--yellow); }
+  #cross { position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px #0008; }
+  #power { position:absolute; left:50%; bottom:40px; width:260px; height:10px; margin-left:-130px; background:#0007; border:2px solid #fff9; }
+  #power i { display:block; height:100%; width:0; background:var(--yellow); }
+  #ammo { position:absolute; right:18px; bottom:14px; font-size:24px; display:flex; gap:14px; }
+  #ammo span { opacity:.55; } #ammo span.on { opacity:1; color:var(--yellow); }
+  #menu { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; background:rgba(20,26,30,.78); cursor:pointer; }
+  #menu h1 { margin:0; font-size:84px; letter-spacing:2px; color:var(--yellow); }
+  #menu p { margin:0; font-size:24px; line-height:1.35; max-width:560px; }
+  #menu .row { display:flex; gap:10px; }
+  button { font:inherit; font-size:22px; font-weight:700; padding:6px 18px; border:2px solid #fff4; background:#2b333a; color:#fff; border-radius:4px; cursor:pointer; }
+  button.on { background:var(--yellow); color:var(--ink); border-color:var(--yellow); }
+  button:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+  .go { font-size:30px; color:var(--yellow); }
 </style>
 </head>
-
 <body>
-
-<div class="topbar">
-  <div>
-    <div class="logo">● MARK-LXXXV // JARVIS</div>
-    <div class="sub">SYS_ONLINE // VOICE DETECT</div>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="stats"><span>Damage <b id="score">0</b></span><span>Throws <b id="shots">0</b></span></div>
+  <button id="menuBtn">Main menu</button>
+  <div id="cross"></div>
+  <div id="fb" style="position:absolute;top:60px;left:18px;font-size:22px">Hold right mouse button and drag to look around</div>
+  <div id="power"><i id="pbar"></i></div>
+  <div id="ammo"><span data-a="ball">1 Ball</span><span data-a="crate">2 Crate</span><span data-a="bomb">3 Bomb</span></div>
+</div>
+<div id="menu">
+  <h1>RUBBLE</h1>
+  <p>Hold the right mouse button and drag to look around, like Roblox.<br>WASD walks, Shift runs, arrow keys also turn the camera.<br>Hold left click to charge a throw, release to let go.<br>E or F detonates a bomb in flight.<br>1 / 2 / 3 switch ammo, R rebuilds, Esc pauses.</p>
+  <div class="row">
+    <button data-level="0" class="on">Apartments</button>
+    <button data-level="1">Tower</button>
+    <button data-level="2">Twin towers</button>
   </div>
-  <div class="actions">
-    <button class="small-btn" onclick="toggleLogs()">HIDE LOGS</button>
-    <button class="small-btn" onclick="terminate()" style="color:#ff637a;border-color:#ff637a">TERMINATE ×</button>
-  </div>
+  <div class="go">Click to play</div>
 </div>
 
-<div class="layout">
-
-<!-- LEFT SYSTEM PANELS -->
-<aside class="left">
-
-  <section class="panel">
-    <div class="panel-title">
-      <span><i class="dot"></i>JARVIS // TEMPORAL_SYNC</span>
-      <span class="tag">CHRONO_LOCK</span>
-    </div>
-    <div class="timestamp-row">
-      <div>
-        <div class="sub">SYSTEM TIMESTAMP</div>
-        <div class="clock" id="clock">00:00:00</div>
-        <div class="sub" id="date">Loading...</div>
-      </div>
-      <div class="status-circle"></div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-title">
-      <span><i class="dot"></i>SYS_HARDWARE</span>
-      <span class="tag">TELEMETRY</span>
-    </div>
-
-    <div class="metric">
-      <div class="metric-top">
-        <span>CPU LOAD (12 CORES)</span>
-        <strong id="cpu">23.8%</strong>
-      </div>
-      <div class="bar"><span id="cpuBar" style="width:24%"></span></div>
-      <div class="metric-top" style="margin-top:9px">
-        <span>CORE TEMP</span><strong>0.8°C</strong>
-      </div>
-    </div>
-
-    <div class="metric">
-      <div class="metric-top">
-        <span>RAM (7.9 GB)</span>
-        <strong id="ram">65.3%</strong>
-      </div>
-      <div class="bar"><span id="ramBar" style="width:65%"></span></div>
-    </div>
-
-    <div class="metric">
-      <div class="metric-top">
-        <span>GPU LOAD</span><strong>N/A</strong>
-      </div>
-      <div class="bar"><span style="width:0%"></span></div>
-      <div class="sub" style="margin-top:8px">
-        Browser GPU telemetry unavailable.
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-title">
-      <span><i class="dot"></i>ENV_TELEMETRY</span>
-      <span class="tag">GLOBAL_NODE</span>
-    </div>
-    <div class="env-row">
-      <span>LOCATION</span><span>LOCAL NODE</span>
-    </div>
-    <div class="env-row">
-      <span>WEATHER</span><span>Not connected</span>
-    </div>
-    <div class="env-row">
-      <span>VISITOR IP</span><span>127.0.0.1</span>
-    </div>
-  </section>
-
-</aside>
-
-<!-- CENTRE AI CORE -->
-<main class="center">
-
-  <div class="transmission">
-    <small>LATEST TRANSMISSION</small>
-    <div id="transmissionText">All systems online, Boss.</div>
-  </div>
-
-  <div class="core-area">
-    <canvas id="core"></canvas>
-  </div>
-
-  <div class="mic-area">
-    <button class="mic" id="mic" onclick="toggleVoice()">🎙</button>
-    <div class="mic-label" id="micLabel">ACTIVATE VOICE</div>
-  </div>
-
-  <div class="command-area">
-    <input id="command" placeholder="Enter a command..." 
-      onkeydown="if(event.key==='Enter') sendCommand()">
-    <button onclick="sendCommand()">SEND ↗</button>
-  </div>
-
-</main>
-
-<!-- RIGHT TERMINAL -->
-<aside class="right" id="rightPanel">
-  <section class="panel terminal">
-    <div class="panel-title">
-      <span><i class="dot"></i>JARVIS // TERMINAL_FEED</span>
-      <span class="sub">LIVE_LOGS</span>
-    </div>
-
-    <div class="logs" id="logs">
-      <div class="log">
-        <div class="log-head">
-          <span>◆ JARVIS_AI</span><span>INITIALIZED</span>
-        </div>
-        All systems online and operational, Boss.
-      </div>
-    </div>
-  </section>
-</aside>
-
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
 <script>
-// ======================================
-// JARVIS SETTINGS
-// ======================================
+/* ---------- Setup ---------- */
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb9c8d0);
+scene.fog = new THREE.Fog(0xc4d0d6, 60, 190);
+const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 400);
+camera.rotation.order = 'YXZ'; scene.add(camera);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
 
-// Leave empty for local demo mode.
-// Connect your own secure AI backend here later.
-const AI_ENDPOINT = "";
+scene.add(new THREE.HemisphereLight(0xffffff, 0x77808a, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1d6, 0.95);
+sun.position.set(-30, 60, 30); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 10, far: 200 });
+scene.add(sun);
 
-// ======================================
-// CLOCK
-// ======================================
-
-function updateClock() {
-  const now = new Date();
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString();
-  document.getElementById("date").textContent =
-    now.toDateString();
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-// Simulated telemetry. These are visual estimates,
-// NOT actual hardware readings.
-setInterval(() => {
-  let cpu = 15 + Math.random() * 35;
-  let ram = 50 + Math.random() * 30;
-
-  document.getElementById("cpu").textContent = cpu.toFixed(1) + "%";
-  document.getElementById("ram").textContent = ram.toFixed(1) + "%";
-  document.getElementById("cpuBar").style.width = cpu + "%";
-  document.getElementById("ramBar").style.width = ram + "%";
-}, 2500);
-
-// ======================================
-// TERMINAL
-// ======================================
-
-function addLog(sender, message) {
-  const logs = document.getElementById("logs");
-  const div = document.createElement("div");
-
-  div.className = "log " + (sender === "YOU" ? "user" : "");
-  
-  const head = document.createElement("div");
-  head.className = "log-head";
-
-  const name = document.createElement("span");
-  name.textContent = sender === "YOU" ? "> USER_COMMAND" : "◆ JARVIS_AI";
-
-  const time = document.createElement("span");
-  time.textContent = new Date().toLocaleTimeString();
-
-  head.append(name, time);
-
-  const content = document.createElement("div");
-  content.textContent = message;
-
-  div.append(head, content);
-  logs.appendChild(div);
-  logs.scrollTop = logs.scrollHeight;
+// ground with concrete-slab texture
+const tc = document.createElement('canvas'); tc.width = tc.height = 256;
+{ const g = tc.getContext('2d'); g.fillStyle = '#737b81'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? 0 : 255},${Math.random() < .5 ? 0 : 255},255,.04)`; g.fillRect(Math.random() * 256, Math.random() * 256, 3, 3); }
+  g.strokeStyle = '#4e555a'; g.lineWidth = 4; g.strokeRect(0, 0, 256, 256); }
+const gtex = new THREE.CanvasTexture(tc); gtex.wrapS = gtex.wrapT = THREE.RepeatWrapping; gtex.repeat.set(60, 60);
+const gm = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ map: gtex, roughness: 1 }));
+gm.rotation.x = -Math.PI / 2; gm.receiveShadow = true; scene.add(gm);
+for (let i = 0; i < 44; i++) {          // distant skyline
+  const a = i / 44 * 6.283, r = 115 + (i % 3) * 10, h = 14 + ((i * 37) % 9) * 6;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(12, h, 12), new THREE.MeshStandardMaterial({ color: 0x929da4 }));
+  m.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); scene.add(m);
 }
 
-function updateTransmission(message) {
-  document.getElementById("transmissionText").textContent = message;
+const world = new CANNON.World();
+world.gravity.set(0, -9.82, 0); world.allowSleep = true;
+world.broadphase = new CANNON.SAPBroadphase(world);
+world.solver.iterations = 14;
+world.defaultContactMaterial.friction = 0.6; world.defaultContactMaterial.restitution = 0.05;
+const groundBody = new CANNON.Body({ mass: 0, shape: new CANNON.Plane() });
+groundBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0); groundBody.dmgMul = 1; world.add(groundBody);
+
+/* ---------- State ---------- */
+let bricks = [], shots = [], parts = [], flashes = [];
+let score = 0, throws = 0, shake = 0, level = 0, ammo = 'ball', solids = [];
+const AMMO = {
+  ball:  { r: .35,  mass: 8, mul: 6, col: 0xf2b705 },
+  crate: { h: .4,  mass: 6, mul: 7, col: 0x9c7440 },
+  bomb:  { r: .25, mass: 5, mul: 3, col: 0x222222 }
+};
+const geoCache = {};
+const boxGeo = (x, y, z) => geoCache[x + '_' + y + '_' + z] || (geoCache[x + '_' + y + '_' + z] = new THREE.BoxGeometry(x, y, z));
+
+/* ---------- Building ---------- */
+function addBlock(x, y, z, sx, sy, sz, o = {}) {
+  const body = new CANNON.Body({ mass: o.mass || sx * sy * sz * 4, shape: new CANNON.Box(new CANNON.Vec3(sx / 2 - .005, sy / 2 - .005, sz / 2 - .005)), allowSleep: true, sleepSpeedLimit: 0.3, sleepTimeLimit: 0.5 });
+  body.position.set(x, y, z);
+  body.hp = body.maxHp = o.hp || (o.glass ? 25 : 100); body.dmgMul = o.dmg || 2; body.origin = new CANNON.Vec3(x, y, z); body.counted = false;
+  body.base = new THREE.Color(o.glass ? 0x8fd3e6 : 0xa39a91).multiplyScalar(o.glass ? 1 : .88 + Math.random() * .24);
+  body.glass = !!o.glass;
+  const mesh = new THREE.Mesh(boxGeo(sx - .01, sy - .01, sz - .01), new THREE.MeshStandardMaterial(o.glass ? { color: body.base, roughness: .1, metalness: .3, transparent: true, opacity: .72 } : { color: body.base, roughness: .9 }));
+  mesh.castShadow = mesh.receiveShadow = true; mesh.position.copy(body.position); scene.add(mesh); body.mesh = mesh;
+  body.addEventListener('collide', e => {
+    const imp = Math.abs(e.contact.getImpactVelocityAlongNormal());
+    if (imp > 3) body.hp -= (imp - 3) * (e.body.dmgMul || 2);
+  });
+  world.add(body); body.sleep(); bricks.push(body);
 }
-
-// ======================================
-// VOICE RECOGNITION
-// ======================================
-
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
-
-let recognition = null;
-let listening = false;
-
-if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.lang = "en-US";
-
-  recognition.onresult = (event) => {
-    const text = event.results[0][0].transcript;
-    document.getElementById("command").value = text;
-    addLog("YOU", text);
-    processCommand(text);
-  };
-
-  recognition.onend = () => {
-    listening = false;
-    updateMic();
-  };
-
-  recognition.onerror = (event) => {
-    listening = false;
-    updateMic();
-    updateTransmission("Voice recognition error: " + event.error);
-  };
+function pieces(len, odd) {
+  const out = [];
+  if (!odd) { for (let i = 0; i < len; i++) out.push({ o: i, s: 1 }); }
+  else { out.push({ o: 0, s: .5 }); for (let i = 0; i < len - 1; i++) out.push({ o: .5 + i, s: 1 }); out.push({ o: len - .5, s: .5 }); }
+  return out;
 }
-
-function toggleVoice() {
-  if (!recognition) {
-    updateTransmission("Voice recognition is not supported in this browser.");
-    return;
-  }
-
-  if (listening) {
-    recognition.stop();
-    return;
-  }
-
-  try {
-    listening = true;
-    updateMic();
-    updateTransmission("Listening for your command...");
-    recognition.start();
-  } catch(e) {
-    listening = false;
-    updateMic();
-    updateTransmission("Microphone unavailable. Please try again.");
-  }
-}
-
-function updateMic() {
-  const mic = document.getElementById("mic");
-  const label = document.getElementById("micLabel");
-
-  mic.classList.toggle("listening", listening);
-  label.textContent = listening ? "LISTENING..." : "ACTIVATE VOICE";
-}
-
-// ======================================
-// JARVIS VOICE
-// ======================================
-
-function speak(message) {
-  if (!("speechSynthesis" in window)) return;
-
-  speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(message);
-  speech.rate = 0.92;
-  speech.pitch = 0.85;
-  speech.volume = 1;
-
-  speech.onstart = () => {
-    updateTransmission("JARVIS is speaking...");
-    document.getElementById("core").dataset.talking = "true";
-  };
-
-  speech.onend = () => {
-    document.getElementById("core").dataset.talking = "false";
-    updateTransmission("Awaiting further instructions.");
-  };
-
-  speechSynthesis.speak(speech);
-}
-
-// ======================================
-// COMMAND PROCESSING
-// ======================================
-
-async function sendCommand() {
-  const input = document.getElementById("command");
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  input.value = "";
-  addLog("YOU", text);
-  await processCommand(text);
-}
-
-async function processCommand(text) {
-  updateTransmission("Processing your request...");
-
-  if (AI_ENDPOINT) {
-    try {
-      const response = await fetch(AI_ENDPOINT, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({message: text})
-      });
-
-      if (!response.ok) throw new Error("AI server error");
-
-      const data = await response.json();
-      const answer = data.reply || data.message;
-
-      if (!answer) throw new Error("No AI response received");
-
-      addLog("JARVIS", answer);
-      updateTransmission(answer);
-      speak(answer);
-      return;
-
-    } catch(error) {
-      console.error(error);
-      const answer = "I'm unable to reach my AI connection at the moment.";
-      addLog("JARVIS", answer);
-      updateTransmission(answer);
-      speak(answer);
-      return;
+function tower(cx, cz, Wd, Dp, courses) {
+  for (let c = 0; c < courses; c++) {
+    const y = c * .5 + .25, odd = c % 2;
+    for (const sz of [-1, 1]) {
+      const z = cz + sz * (Dp / 2 - .25);
+      pieces(Wd, odd).forEach((p, i) => addBlock(cx - Wd / 2 + p.o + p.s / 2, y, z, p.s, .5, .5, { glass: p.s === 1 && c % 4 > 0 && c % 4 < 3 && c > 1 && i % 3 === 1 }));
+    }
+    for (const sx of [-1, 1]) {
+      const x = cx + sx * (Wd / 2 - .25);
+      pieces(Dp - 1, odd).forEach(p => addBlock(x, y, cz - (Dp - 1) / 2 + p.o + p.s / 2, .5, .5, p.s));
     }
   }
+  addBlock(cx, courses * .5 + .15, cz, Wd, .3, Dp, { hp: 300, dmg: 3, mass: Wd * Dp * .9 });   // roof slab
+  solids.push({ x0: cx - Wd / 2 - .7, x1: cx + Wd / 2 + .7, z0: cz - Dp / 2 - .7, z1: cz + Dp / 2 + .7 });
+}
+function reset() {
+  [...bricks, ...shots].forEach(b => { world.remove(b); scene.remove(b.mesh); });
+  bricks = []; shots = []; parts = []; solids = []; score = 0; throws = 0;
+  if (level === 0) tower(0, 0, 10, 6, 10);
+  if (level === 1) tower(0, 0, 5, 5, 26);
+  if (level === 2) { tower(-5, 0, 4, 4, 20); tower(5, 0, 4, 4, 14); }
+  player.x = 0; player.z = 22;
+}
 
-  // LOCAL DEMONSTRATION MODE
-  const lower = text.toLowerCase();
-  let answer = "";
-
-  if (lower.includes("hello") || lower.includes("hi jarvis")) {
-    answer = "Good day, Boss. All systems are operational. How may I assist you?";
-
-  } else if (lower.includes("time")) {
-    answer = "The current time is " + new Date().toLocaleTimeString() + ".";
-
-  } else if (lower.includes("date")) {
-    answer = "Today is " + new Date().toDateString() + ".";
-
-  } else if (lower.includes("your name") || lower.includes("who are you")) {
-    answer = "I am JARVIS. Just A Rather Very Intelligent System. Your personal AI assistant.";
-
-  } else if (lower.includes("status") || lower.includes("system")) {
-    answer = "All primary interface systems are online. Voice recognition is ready and the holographic core is operational.";
-
-  } else if (lower.includes("thank")) {
-    answer = "You're very welcome, Boss. Always a pleasure.";
-
-  } else if (lower.includes("who created you")) {
-    answer = "I was designed to assist you, Boss. Think of me as your personal digital assistant.";
-
-  } else if (lower.includes("joke")) {
-    answer = "Why did the computer go to the doctor? Because it had a virus. Rather unfortunate, Boss.";
-
-  } else if (lower.includes("help")) {
-    answer = "I can currently respond to basic commands including time, date, system status and general interface controls. Full AI intelligence requires an AI server connection.";
-
-  } else if (lower.includes("stop") || lower.includes("quiet")) {
-    speechSynthesis.cancel();
-    answer = "Voice output disabled, Boss.";
-
-  } else {
-    answer = "I have received your command, Boss. My full AI intelligence is not connected yet. Please connect an AI backend to enable open-ended conversations.";
+/* ---------- Projectiles ---------- */
+function ammoMesh(k) {
+  const a = AMMO[k];
+  const m = new THREE.Mesh(k === 'crate' ? new THREE.BoxGeometry(.8, .8, .8) : new THREE.SphereGeometry(a.r, 20, 14), new THREE.MeshStandardMaterial({ color: a.col, roughness: k === 'ball' ? .35 : .7, metalness: k === 'bomb' ? .5 : 0 }));
+  m.castShadow = true; return m;
+}
+const held = {}; for (const k in AMMO) { held[k] = ammoMesh(k); held[k].castShadow = false; held[k].visible = false; camera.add(held[k]); }
+function throwIt(power) {
+  const a = AMMO[ammo], dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  const body = new CANNON.Body({ mass: a.mass, shape: ammo === 'crate' ? new CANNON.Box(new CANNON.Vec3(.4, .4, .4)) : new CANNON.Sphere(a.r), linearDamping: .01, angularDamping: .1 });
+  body.position.set(camera.position.x + dir.x, camera.position.y + dir.y - .15, camera.position.z + dir.z);
+  const sp = 10 + 22 * power; body.velocity.set(dir.x * sp, dir.y * sp, dir.z * sp);
+  body.dmgMul = a.mul; body.kind = ammo; body.bomb = ammo === 'bomb'; body.born = performance.now();
+  body.addEventListener('collide', e => { if (e.body.wakeUp) e.body.wakeUp(); if (body.bomb && !body.fuse) body.fuse = performance.now() + 700; });
+  body.mesh = ammoMesh(ammo); scene.add(body.mesh); world.add(body); shots.push(body); throws++;
+  if (shots.length > 14) removeShot(shots[0]);
+  kick = 1;
+}
+function removeShot(b) { world.remove(b); scene.remove(b.mesh); shots = shots.filter(s => s !== b); }
+function burst(x, y, z, n, col, spd) {
+  for (let i = 0; i < n && parts.length < 1400; i++) parts.push({ x, y, z, vx: (Math.random() - .5) * spd, vy: Math.random() * spd * .8, vz: (Math.random() - .5) * spd, life: 40 + Math.random() * 50, c: col });
+}
+function explode(b) {
+  const p = b.position, R = 10;
+  removeShot(b); shake = .7;
+  for (const o of world.bodies) {
+    if (o.mass === 0) continue;
+    const dx = o.position.x - p.x, dy = o.position.y - p.y, dz = o.position.z - p.z, d = Math.hypot(dx, dy, dz);
+    if (d > R || d < .01) continue;
+    const f = 1 - d / R; o.wakeUp();
+    o.velocity.x += dx / d * f * 22; o.velocity.y += dy / d * f * 22 + f * 6; o.velocity.z += dz / d * f * 22;
+    o.angularVelocity.set((Math.random() - .5) * f * 8, (Math.random() - .5) * f * 8, (Math.random() - .5) * f * 8);
+    if (o.hp) o.hp -= f * 260;
   }
-
-  await new Promise(resolve => setTimeout(resolve, 450));
-
-  addLog("JARVIS", answer);
-  updateTransmission(answer);
-  speak(answer);
+  burst(p.x, p.y, p.z, 90, new THREE.Color(0xff8a2b), 14);
+  const fm = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: .9 }));
+  fm.position.copy(p); scene.add(fm); flashes.push({ m: fm, t: 0 });
 }
 
-// ======================================
-// INTERFACE CONTROLS
-// ======================================
+/* ---------- Particles ---------- */
+const MAXP = 1400, pPos = new Float32Array(MAXP * 3), pCol = new Float32Array(MAXP * 3), pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: .22, vertexColors: true })); pts.frustumCulled = false; scene.add(pts);
 
-let logsVisible = true;
-
-function toggleLogs() {
-  logsVisible = !logsVisible;
-  document.getElementById("rightPanel").style.visibility =
-    logsVisible ? "visible" : "hidden";
+/* ---------- Input ---------- */
+const player = { x: 0, z: 22, yaw: 0, pitch: -.05 }, keys = {};
+let charging = false, chargeT = 0, kick = 0, looking = false, playing = false;
+const aim = { yaw: 0, pitch: -.05 }, fbEl = document.getElementById('fb');
+const clampP = v => Math.max(-1.45, Math.min(1.45, v));
+const menu = document.getElementById('menu');
+menu.addEventListener('click', () => { playing = true; menu.style.display = 'none'; });
+document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation(); level = +b.dataset.level;
+  document.querySelectorAll('[data-level]').forEach(x => x.classList.toggle('on', x === b)); reset();
+}));
+function lookStart() {   // hold right mouse: cursor hides and the mouse turns the camera
+  looking = true; cv.style.cursor = 'none'; fbEl.style.display = 'none';
+  try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
 }
+function lookEnd() { looking = false; cv.style.cursor = ''; if (document.pointerLockElement === cv) document.exitPointerLock(); }
+function pause() { playing = false; charging = false; lookEnd(); menu.style.display = 'flex'; }
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && looking) lookEnd(); });
+document.addEventListener('mousemove', e => {
+  if (!looking) return;
+  aim.yaw -= e.movementX * .0032; aim.pitch = clampP(aim.pitch - e.movementY * .0032);
+});
+document.addEventListener('mousedown', e => {
+  if (!playing) return;
+  if (e.button === 0) { charging = true; chargeT = performance.now(); }
+  if (e.button === 2) lookStart();
+});
+document.addEventListener('mouseup', e => {
+  if (e.button === 2) lookEnd();
+  if (e.button === 0 && charging && playing) throwIt(Math.min(1, (performance.now() - chargeT) / 1100));
+  if (e.button === 0) charging = false;
+});
+const mb = document.getElementById('menuBtn');
+['mousedown', 'mouseup'].forEach(t => mb.addEventListener(t, e => e.stopPropagation()));   // don't start a throw when clicking it
+mb.addEventListener('click', pause);
+addEventListener('blur', () => { charging = false; lookEnd(); });
+addEventListener('contextmenu', e => e.preventDefault());
+function detonate() { const b = shots.find(s => s.bomb); if (b) explode(b); }
+function setAmmo(a) { ammo = a; document.querySelectorAll('#ammo span').forEach(s => s.classList.toggle('on', s.dataset.a === a)); }
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code === 'Escape' && playing) pause();
+  if (e.code === 'Digit1') setAmmo('ball'); if (e.code === 'Digit2') setAmmo('crate'); if (e.code === 'Digit3') setAmmo('bomb');
+  if (e.code === 'KeyF' || e.code === 'KeyE') detonate(); if (e.code === 'KeyR') reset();
+});
+addEventListener('keyup', e => keys[e.code] = false);
+const blocked = (x, z) => solids.some(s => x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1);
 
-function terminate() {
-  if (!confirm("Are you sure you want to terminate JARVIS?")) return;
+/* ---------- Loop ---------- */
+const clock = new THREE.Clock(), tmpC = new THREE.Color(), sT = document.getElementById('score'), sH = document.getElementById('shots'), pb = document.getElementById('pbar');
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05), now = performance.now();
+  world.step(1 / 120, dt, 8);   // small fixed steps so fast throws can't skip past thin walls
 
-  if (recognition && listening) recognition.stop();
-  speechSynthesis.cancel();
-
-  listening = false;
-  updateMic();
-  updateTransmission("SYSTEM SHUTDOWN");
-  addLog("JARVIS", "System shutdown initiated.");
-}
-
-// ======================================
-// 3D PARTICLE CORE
-// ======================================
-
-const canvas = document.getElementById("core");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let rotation = 0;
-
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-window.addEventListener("resize", resizeCanvas);
-
-function createParticles() {
-  particles = [];
-
-  for (let i = 0; i < 1700; i++) {
-    const phi = Math.acos(2 * Math.random() - 1);
-    const theta = Math.random() * Math.PI * 2;
-
-    particles.push({
-      x: Math.sin(phi) * Math.cos(theta),
-      y: Math.cos(phi),
-      z: Math.sin(phi) * Math.sin(theta),
-      size: Math.random() * 1.5 + .3,
-      alpha: Math.random() * .65 + .25
-    });
+  // movement
+  if (playing) {   // Roblox-style: look targets are smoothed so the view glides instead of snapping
+    aim.yaw += ((keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0)) * 1.8 * dt;
+    aim.pitch = Math.max(-1.45, Math.min(1.45, aim.pitch + ((keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0)) * 1.4 * dt));
+    const k = 1 - Math.exp(-dt * 22);
+    player.yaw += (aim.yaw - player.yaw) * k; player.pitch += (aim.pitch - player.pitch) * k;
   }
-}
-createParticles();
-resizeCanvas();
+  const sp = (keys.ShiftLeft ? 12 : 6.5) * dt, fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+  let mx = 0, mz = 0;
+  if (keys.KeyW) { mx += fx; mz += fz; } if (keys.KeyS) { mx -= fx; mz -= fz; }
+  if (keys.KeyD) { mx += -fz; mz += fx; } if (keys.KeyA) { mx -= -fz; mz -= fx; }
+  const ml = Math.hypot(mx, mz) || 1, nx = player.x + mx / ml * sp, nz = player.z + mz / ml * sp;
+  if (!blocked(nx, player.z)) player.x = nx; if (!blocked(player.x, nz)) player.z = nz;
+  player.x = Math.max(-55, Math.min(55, player.x)); player.z = Math.max(-55, Math.min(55, player.z));
+  shake *= .9;
+  camera.position.set(player.x + (Math.random() - .5) * shake, 1.7 + (Math.random() - .5) * shake, player.z + (Math.random() - .5) * shake);
+  camera.rotation.set(player.pitch, player.yaw, 0);
 
-function animate() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
+  // held item
+  for (const k in held) held[k].visible = k === ammo;
+  const ch = charging ? Math.min(1, (now - chargeT) / 1100) : 0; kick *= .85;
+  held[ammo].position.set(.38 - ch * .1, -.32 + ch * .06, -.75 + ch * .3 - kick * .5);
+  pb.style.width = ch * 100 + '%';
 
-  ctx.clearRect(0, 0, w, h);
-
-  const cx = w / 2;
-  const cy = h / 2;
-  const radius = Math.min(w, h) * .27;
-
-  rotation += .0025;
-
-  // Outer holographic rings
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(-rotation * .35);
-
-  [1.12, 1.3].forEach((scale, i) => {
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * scale, 0, Math.PI * 2);
-    ctx.setLineDash(i === 0 ? [7, 12] : [30, 20]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = `rgba(0,230,255,${i === 0 ? .2 : .12})`;
-    ctx.stroke();
-  });
-
-  ctx.restore();
-
-  // Particle sphere
-  const talking = canvas.dataset.talking === "true";
-  const scale = talking ? 1.025 : 1;
-
-  const projected = [];
-
-  for (const p of particles) {
-    const x = p.x * Math.cos(rotation) - p.z * Math.sin(rotation);
-    const z = p.x * Math.sin(rotation) + p.z * Math.cos(rotation);
-    const y = p.y;
-
-    const perspective = 3 / (3 + z);
-    const px = cx + x * radius * scale * perspective;
-    const py = cy + y * radius * scale * perspective;
-
-    projected.push({px, py, z, size:p.size, alpha:p.alpha});
+  // bricks
+  for (const b of bricks.slice()) {
+    if (b.hp <= 0) {
+      score += b.counted ? 15 : 25;
+      burst(b.position.x, b.position.y, b.position.z, 8, b.base, 4);
+      world.remove(b); scene.remove(b.mesh); bricks = bricks.filter(x => x !== b); continue;
+    }
+    if (b.sleepState === CANNON.Body.SLEEPING) continue;
+    b.mesh.position.copy(b.position); b.mesh.quaternion.copy(b.quaternion);
+    b.mesh.material.color.copy(b.base).multiplyScalar(.5 + .5 * Math.max(0, b.hp / b.maxHp));
+    if (!b.counted && b.position.distanceTo(b.origin) > 1) { b.counted = true; score += 10; }
   }
-
-  projected.sort((a,b) => a.z - b.z);
-
-  for (const p of projected) {
-    const depth = (p.z + 1) / 2;
-
-    ctx.beginPath();
-    ctx.arc(p.px, p.py, p.size * (0.65 + depth * .5), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(105,220,255,${p.alpha * (.35 + depth * .6)})`;
-    ctx.shadowBlur = 5;
-    ctx.shadowColor = "#00cfff";
-    ctx.fill();
+  for (const s of shots.slice()) {
+    s.mesh.position.copy(s.position); s.mesh.quaternion.copy(s.quaternion);
+    if (s.bomb) s.mesh.material.emissive.setHex(s.fuse && (now / 120 | 0) % 2 ? 0xff2200 : 0);
+    if (s.bomb && s.fuse && now > s.fuse) explode(s);
+    else if (s.position.y < -20 || now - s.born > 25000) removeShot(s);
   }
+  for (const f of flashes.slice()) {
+    f.t += dt; const k = f.t / .35; f.m.scale.setScalar(.5 + k * 7); f.m.material.opacity = Math.max(0, .9 * (1 - k));
+    if (k >= 1) { scene.remove(f.m); flashes = flashes.filter(x => x !== f); }
+  }
+  // particles
+  let n = 0;
+  for (const p of parts) {
+    p.vy -= 18 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.life--;
+    if (p.y < 0) { p.y = 0; p.vy *= -.3; p.vx *= .7; p.vz *= .7; }
+  }
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) { pPos[n * 3] = p.x; pPos[n * 3 + 1] = p.y; pPos[n * 3 + 2] = p.z; pCol[n * 3] = p.c.r; pCol[n * 3 + 1] = p.c.g; pCol[n * 3 + 2] = p.c.b; n++; }
+  pGeo.setDrawRange(0, n); pGeo.attributes.position.needsUpdate = pGeo.attributes.color.needsUpdate = true;
 
-  ctx.shadowBlur = 0;
-
-  // Core glow
-  const glow = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.2);
-  glow.addColorStop(0,"rgba(0,100,255,.035)");
-  glow.addColorStop(1,"rgba(0,150,255,0)");
-
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,w,h);
-
-  requestAnimationFrame(animate);
+  sT.textContent = score; sH.textContent = throws;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
 }
-
-animate();
-
-addLog("JARVIS", "Voice recognition initialized.");
-addLog("JARVIS", "Holographic core online.");
+setAmmo('ball'); reset(); frame();
 </script>
-
 </body>
 </html>
