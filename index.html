@@ -121,7 +121,7 @@ button:hover { background: #7dd3fc; }
     <input id="power" type="range" min="10" max="40" value="25">
     <p id="powerText">Power: 25</p>
 
-    <button id="throw">THROW OBJECT</button>
+    document.getElementById("throw").onclick = throwObject;
     <button id="reset">RESET BUILDING</button>
 
     <p>Objects thrown: <span id="score">0</span></p>
