@@ -4,132 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Block Breaker 3D</title>
+<title>City Crusher 3D</title>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    background: #9bc8e8;
-    color: white;
+    margin:0;
+    overflow:hidden;
+    background:#101827;
+    color:white;
+    font-family:Arial,sans-serif;
 }
+
+canvas { display:block; }
 
 #ui {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 5;
-    background: #101827ed;
-    padding: 18px;
-    border-radius: 16px;
-    width: 265px;
-    border: 1px solid #45536b;
-    max-height: calc(100vh - 30px);
-    overflow-y: auto;
+    position:absolute;
+    z-index:5;
+    top:15px;
+    left:15px;
+    width:270px;
+    max-height:calc(100vh - 30px);
+    overflow-y:auto;
+    padding:18px;
+    border:1px solid #40516a;
+    border-radius:16px;
+    background:#101827ed;
+    backdrop-filter:blur(12px);
 }
 
-h2 { margin: 0 0 8px; font-size: 21px; }
-p { color: #b8c7d9; font-size: 13px; }
+h2 { margin:0 0 5px; font-size:21px; }
+p { color:#b8c7d9; font-size:13px; line-height:1.4; }
 
 select {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    background: #26364d;
-    color: white;
-    border: 1px solid #52677b;
-    margin: 5px 0;
+    width:100%;
+    padding:12px;
+    background:#26364d;
+    color:white;
+    border:1px solid #52677b;
+    border-radius:8px;
+    margin-top:7px;
 }
 
 button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 9px;
-    border: 0;
-    border-radius: 9px;
-    background: #38bdf8;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 14px;
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:0;
+    border-radius:9px;
+    background:#38bdf8;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-button:hover { background: #7dd3fc; }
+button:hover { background:#7dd3fc; }
 
 #power {
-    width: 100%;
-    accent-color: #38bdf8;
+    width:100%;
+    accent-color:#38bdf8;
 }
 
 #description {
-    min-height: 32px;
-    line-height: 1.4;
-}
-
-.special {
-    color: #d8a5ff;
-    font-weight: bold;
-}
-
-#info {
-    position: absolute;
-    bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #101827ed;
-    padding: 13px;
-    border-radius: 12px;
-    font-size: 12px;
-    text-align: center;
-    max-width: 90%;
+    min-height:36px;
 }
 
 #status {
-    color: #d8a5ff;
-    font-size: 12px;
+    color:#c4a0ff;
+    font-size:12px;
 }
 
+#info {
+    position:absolute;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 18px;
+    border-radius:12px;
+    background:#101827e8;
+    font-size:12px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+#loading {
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#101827;
+    z-index:20;
+    font-size:20px;
+}
+
+.special { color:#d8a5ff; }
+
+@media(max-width:600px) {
+    #ui {
+        width:220px;
+        padding:12px;
+        top:8px;
+        left:8px;
+        max-height:70vh;
+    }
+    #info { font-size:10px; }
+}
 </style>
 </head>
 
 <body>
 
-<div id="ui">
-    <h2>BLOCK BREAKER 3D</h2>
-    <p>PHYSICS SANDBOX</p>
+<div id="loading">LOADING CITY CRUSHER 3D...</div>
 
-    <label>CHOOSE YOUR OBJECT</label>
+<div id="ui">
+    <h2>CITY CRUSHER 3D</h2>
+    <p>3D PHYSICS SANDBOX</p>
+
+    <label>SELECT OBJECT</label>
 
     <select id="object">
-        <option value="rubber">1. Rubber Ball</option>
-        <option value="steel">2. Steel Sphere</option>
-        <option value="beach">3. Beach Ball</option>
-        <option value="wood">4. Wooden Cube</option>
-        <option value="energy">5. Energy Orb</option>
-        <option value="football">6. Football</option>
-        <option value="gold">7. Gold Cylinder</option>
-        <option value="mega">8. Mega Ball</option>
-        <option value="crate">9. Supply Crate</option>
-        <option value="blackhole">10. BLACK HOLE ★</option>
+        <option value="rubber">🔴 Rubber Ball</option>
+        <option value="steel">⚙️ Steel Sphere</option>
+        <option value="beach">🏖️ Beach Ball</option>
+        <option value="wood">🟫 Wooden Cube</option>
+        <option value="energy">🔵 Energy Orb</option>
+        <option value="football">⚽ Football</option>
+        <option value="gold">🟡 Gold Cylinder</option>
+        <option value="mega">🟣 Mega Ball</option>
+        <option value="crate">📦 Supply Crate</option>
+        <option value="blackhole">🌌 BLACK HOLE</option>
+        <option value="bomb">💣 BOMB</option>
     </select>
 
     <p id="description">A lightweight bouncy ball.</p>
 
-    <p>THROW POWER</p>
+    <label>THROW POWER</label>
     <input id="power" type="range" min="10" max="40" value="25">
     <p id="powerText">Power: 25</p>
 
-    document.getElementById("throw").onclick = throwObject;
-    <button id="reset">RESET BUILDING</button>
+    <button id="reset">RESET CITY</button>
 
     <p>Objects thrown: <span id="score">0</span></p>
     <p id="status">Ready to play.</p>
 </div>
 
 <div id="info">
-    Drag to rotate · Scroll to zoom · Choose an object and throw!
+    CLICK TO THROW · DRAG TO ROTATE · SCROLL TO ZOOM
 </div>
 
 <script type="module">
@@ -140,498 +161,633 @@ import * as THREE from
 import * as CANNON from
 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
 
-// =================================
+// ==================================
 // SCENE
-// =================================
+// ==================================
 
 const scene = new THREE.Scene();
-
-scene.background = new THREE.Color(0x9bc8e8);
-scene.fog = new THREE.Fog(0x9bc8e8, 40, 100);
+scene.background = new THREE.Color(0x91b8d7);
+scene.fog = new THREE.Fog(0x91b8d7,55,115);
 
 const camera = new THREE.PerspectiveCamera(
-    65,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    200
+    60,window.innerWidth/window.innerHeight,0.1,200
 );
 
-const renderer = new THREE.WebGLRenderer({
-    antialias: true
-});
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 document.body.appendChild(renderer.domElement);
 
-// =================================
+// ==================================
 // LIGHTING
-// =================================
+// ==================================
 
-scene.add(
-    new THREE.HemisphereLight(0xffffff, 0x526477, 2)
-);
+scene.add(new THREE.HemisphereLight(0xffffff,0x536477,2));
 
-const sun = new THREE.DirectionalLight(0xffffff, 2.5);
-
-sun.position.set(-10, 20, 10);
-sun.castShadow = true;
-
+const sun = new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-20,35,20);
+sun.castShadow=true;
 scene.add(sun);
 
-// =================================
+// ==================================
 // PHYSICS
-// =================================
+// ==================================
 
 const world = new CANNON.World({
-    gravity: new CANNON.Vec3(0, -9.82, 0)
+    gravity:new CANNON.Vec3(0,-9.82,0)
 });
 
 world.broadphase = new CANNON.SAPBroadphase(world);
 world.allowSleep = true;
 
-// =================================
+// ==================================
 // GROUND
-// =================================
+// ==================================
 
 const ground = new THREE.Mesh(
-    new THREE.BoxGeometry(100, 1, 100),
-    new THREE.MeshStandardMaterial({
-        color: 0x52677b
-    })
+    new THREE.BoxGeometry(120,1,120),
+    new THREE.MeshStandardMaterial({color:0x465568})
 );
 
-ground.position.y = -0.5;
-ground.receiveShadow = true;
-
+ground.position.y=-0.5;
+ground.receiveShadow=true;
 scene.add(ground);
 
 const groundBody = new CANNON.Body({
-    mass: 0,
-    shape: new CANNON.Box(
-        new CANNON.Vec3(50, 0.5, 50)
-    ),
-    position: new CANNON.Vec3(0, -0.5, 0)
+    mass:0,
+    shape:new CANNON.Box(new CANNON.Vec3(60,0.5,60)),
+    position:new CANNON.Vec3(0,-0.5,0)
 });
 
 world.addBody(groundBody);
 
-// =================================
-// OBJECT SETTINGS
-// =================================
+// Road markings
+const road = new THREE.Mesh(
+    new THREE.BoxGeometry(120,0.03,8),
+    new THREE.MeshStandardMaterial({color:0x252e3b})
+);
+road.position.set(0,0.02,0);
+scene.add(road);
 
-const objects = {
+for(let x=-55;x<60;x+=8) {
+    const line = new THREE.Mesh(
+        new THREE.BoxGeometry(4,0.04,0.18),
+        new THREE.MeshBasicMaterial({color:0xf5d66b})
+    );
+    line.position.set(x,0.05,0);
+    scene.add(line);
+}
 
-    rubber: {
-        name: "Rubber Ball",
-        description: "A lightweight bouncy ball.",
-        color: 0xf04444,
-        mass: 1,
-        radius: 0.45,
-        bounce: 0.8
-    },
+// ==================================
+// GAME DATA
+// ==================================
 
-    steel: {
-        name: "Steel Sphere",
-        description: "A heavy metallic sphere.",
-        color: 0x8997a8,
-        mass: 12,
-        radius: 0.55,
-        bounce: 0.15
-    },
+let blocks=[];
+let balls=[];
+let effects=[];
+let score=0;
 
-    beach: {
-        name: "Beach Ball",
-        description: "A large, lightweight colourful ball.",
-        color: 0xffbd38,
-        mass: 0.5,
-        radius: 0.7,
-        bounce: 0.7
-    },
+const objects={
 
-    wood: {
-        name: "Wooden Cube",
-        description: "A solid wooden cube.",
-        color: 0x9b633b,
-        mass: 2,
-        shape: "box",
-        size: 0.55
-    },
+rubber:{
+    description:"A bouncy red rubber ball.",
+    color:0xf04444,mass:1,radius:0.45
+},
 
-    energy: {
-        name: "Energy Orb",
-        description: "Splits into FIVE smaller energy orbs on impact!",
-        color: 0x00cfff,
-        mass: 2,
-        radius: 0.45,
-        emissive: 0x0066ff
-    },
+steel:{
+    description:"A heavy metallic sphere.",
+    color:0x8997a8,mass:12,radius:0.55
+},
 
-    football: {
-        name: "Football",
-        description: "A medium-sized football.",
-        color: 0xeeeeee,
-        mass: 1.5,
-        radius: 0.48,
-        bounce: 0.65
-    },
+beach:{
+    description:"A large lightweight beach ball.",
+    color:0xffbd38,mass:0.5,radius:0.7
+},
 
-    gold: {
-        name: "Gold Cylinder",
-        description: "A heavy golden cylinder.",
-        color: 0xffc928,
-        mass: 5,
-        shape: "cylinder",
-        radius: 0.45,
-        height: 1
-    },
+wood:{
+    description:"A solid wooden cube.",
+    color:0x9b633b,mass:2,shape:"box",size:0.55
+},
 
-    mega: {
-        name: "Mega Ball",
-        description: "An extra large sphere.",
-        color: 0x9d55e9,
-        mass: 4,
-        radius: 0.85
-    },
+energy:{
+    description:"Splits into five smaller energy orbs on impact.",
+    color:0x00cfff,mass:2,radius:0.45,
+    emissive:0x0066ff
+},
 
-    crate: {
-        name: "Supply Crate",
-        description: "A chunky wooden supply box.",
-        color: 0xd18b43,
-        mass: 3,
-        shape: "box",
-        size: 0.6
-    },
+football:{
+    description:"A football with a bouncy surface.",
+    color:0xeeeeee,mass:1.5,radius:0.48
+},
 
-    blackhole: {
-        name: "BLACK HOLE",
-        description: "Stops on contact, sucks nearby objects in and disappears after 10 seconds.",
-        color: 0x080014,
-        mass: 8,
-        radius: 0.65
-    }
+gold:{
+    description:"A heavy gold cylinder.",
+    color:0xffc928,mass:5,
+    shape:"cylinder",radius:0.45,height:1
+},
+
+mega:{
+    description:"A huge purple sphere.",
+    color:0x9d55e9,mass:4,radius:0.85
+},
+
+crate:{
+    description:"A chunky supply crate.",
+    color:0xd18b43,mass:3,shape:"box",size:0.6
+},
+
+blackhole:{
+    description:"Pulls nearby objects in and disappears after 10 seconds.",
+    color:0x080014,mass:8,radius:0.65
+},
+
+bomb:{
+    description:"A game bomb that creates a powerful visual physics blast.",
+    color:0x242832,mass:5,radius:0.5
+}
 
 };
 
-// =================================
-// BUILDING
-// =================================
+// ==================================
+// BUILDING BLOCKS
+// ==================================
 
-let blocks = [];
-let balls = [];
-
-function addBlock(x, y, z) {
-
-    const colors = [
-        0x38bdf8,
-        0x818cf8,
-        0xa78bfa,
-        0x22c55e,
-        0xfbbf24
-    ];
+function addBuildingBlock(x,y,z,color) {
 
     const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1, 1, 1),
+        new THREE.BoxGeometry(0.95,0.95,0.95),
         new THREE.MeshStandardMaterial({
-            color: colors[
-                Math.floor(Math.random() * colors.length)
-            ]
+            color,
+            roughness:0.75
         })
     );
 
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    mesh.receiveShadow=true;
     scene.add(mesh);
 
     const body = new CANNON.Body({
-        mass: 1,
-        shape: new CANNON.Box(
-            new CANNON.Vec3(0.5, 0.5, 0.5)
+        mass:1,
+        shape:new CANNON.Box(
+            new CANNON.Vec3(0.475,0.475,0.475)
         ),
-        position: new CANNON.Vec3(x, y, z),
-        linearDamping: 0.15,
-        angularDamping: 0.2
+        position:new CANNON.Vec3(x,y,z),
+        linearDamping:0.12,
+        angularDamping:0.2
     });
 
-    body.sleepSpeedLimit = 0.2;
-
+    body.sleepSpeedLimit=0.2;
     world.addBody(body);
 
-    blocks.push({
-        mesh,
-        body,
-        absorbed: false
-    });
+    const block={mesh,body,absorbed:false};
 
+    blocks.push(block);
+
+    return block;
 }
 
-function buildBuilding() {
+// ==================================
+// CITY BUILDINGS
+// ==================================
 
-    for (let y = 0; y < 7; y++) {
-        for (let x = 0; x < 4; x++) {
-            for (let z = 0; z < 3; z++) {
+function buildBuilding(cx,cz,floors,width,depth) {
 
-                addBlock(
-                    x - 1.5,
-                    y + 0.5,
-                    z - 1
+    const wallColor=0xb9b9b5;
+    const glassColor=0x253f59;
+    const trimColor=0x555b69;
+
+    const height=floors*3;
+
+    // Walls and windows
+
+    for(let y=0;y<height;y++) {
+
+        for(let x=0;x<width;x++) {
+
+            // Front and back walls
+            for(const side of [-1,1]) {
+
+                let isWindow =
+                    y%3!==0 &&
+                    x%2===1;
+
+                let color=isWindow ? glassColor : wallColor;
+
+                addBuildingBlock(
+                    cx-width/2+0.5+x,
+                    y+0.5,
+                    cz+side*(depth/2),
+                    color
                 );
 
             }
+
+        }
+
+        // Side walls
+
+        for(let z=0;z<depth;z++) {
+
+            const isWindow =
+                y%3!==0 && z%2===1;
+
+            const color=isWindow ? glassColor : wallColor;
+
+            for(const side of [-1,1]) {
+
+                addBuildingBlock(
+                    cx+side*(width/2),
+                    y+0.5,
+                    cz-depth/2+0.5+z,
+                    color
+                );
+
+            }
+
+        }
+
+    }
+
+    // Floor dividers and roof
+    for(let y=0;y<=floors;y++) {
+
+        for(let x=0;x<width;x++) {
+
+            addBuildingBlock(
+                cx-width/2+0.5+x,
+                y*3,
+                cz,
+                trimColor
+            );
+
+        }
+
+    }
+
+    // Roof structure
+    for(let x=0;x<width;x++) {
+        for(let z=0;z<depth;z++) {
+
+            addBuildingBlock(
+                cx-width/2+0.5+x,
+                height+0.5,
+                cz-depth/2+0.5+z,
+                0x414b5a
+            );
+
         }
     }
 
+    // Rooftop sign
+    const sign = new THREE.Mesh(
+        new THREE.BoxGeometry(2.5,0.8,0.25),
+        new THREE.MeshStandardMaterial({color:0x38bdf8})
+    );
+
+    sign.position.set(cx,height+1.3,cz);
+    scene.add(sign);
+
+    // Door decoration
+    const door = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1,2,0.08),
+        new THREE.MeshStandardMaterial({color:0x60422f})
+    );
+
+    door.position.set(cx,1,cz+depth/2+0.1);
+    scene.add(door);
+
 }
 
-buildBuilding();
+// ==================================
+// BUILD THE CITY
+// ==================================
 
-// =================================
+function buildCity() {
+
+    buildBuilding(-11,0,5,5,4);
+    buildBuilding(0,0,7,6,5);
+    buildBuilding(12,0,4,5,4);
+
+    buildBuilding(-11,15,3,4,4);
+    buildBuilding(1,15,5,5,4);
+    buildBuilding(12,15,6,5,5);
+
+    buildBuilding(-20,-14,4,5,4);
+    buildBuilding(-5,-14,3,4,4);
+    buildBuilding(10,-14,4,5,4);
+
+}
+
+buildCity();
+
+// ==================================
 // BLACK HOLE VISUALS
-// =================================
+// ==================================
 
 function makeBlackHole(mesh) {
 
-    const ring1 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.95, 0.09, 12, 64),
-        new THREE.MeshBasicMaterial({
-            color: 0xa855f7
-        })
+    const ring1=new THREE.Mesh(
+        new THREE.TorusGeometry(0.9,0.09,12,64),
+        new THREE.MeshBasicMaterial({color:0xa855f7})
     );
 
-    ring1.rotation.x = 0.8;
+    ring1.rotation.x=0.8;
     mesh.add(ring1);
 
-    const ring2 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.15, 0.035, 8, 64),
-        new THREE.MeshBasicMaterial({
-            color: 0x38bdf8
-        })
+    const ring2=new THREE.Mesh(
+        new THREE.TorusGeometry(1.15,0.035,8,64),
+        new THREE.MeshBasicMaterial({color:0x38bdf8})
     );
 
-    ring2.rotation.x = -0.7;
+    ring2.rotation.x=-0.7;
     mesh.add(ring2);
 
-    const glow = new THREE.PointLight(0x9933ff, 4, 12);
-
-    mesh.add(glow);
+    mesh.add(new THREE.PointLight(0x9933ff,5,15));
 
 }
 
-// =================================
-// ENERGY ORB SPLITTING
-// =================================
+// ==================================
+// GAME EXPLOSION EFFECT
+// ==================================
+
+function createExplosion(position) {
+
+    const sphere=new THREE.Mesh(
+        new THREE.SphereGeometry(0.5,24,24),
+        new THREE.MeshBasicMaterial({
+            color:0xff8a32,
+            transparent:true,
+            opacity:0.8,
+            depthWrite:false
+        })
+    );
+
+    sphere.position.set(position.x,position.y,position.z);
+    scene.add(sphere);
+
+    const ring=new THREE.Mesh(
+        new THREE.TorusGeometry(1,0.12,8,48),
+        new THREE.MeshBasicMaterial({
+            color:0xffd45c,
+            transparent:true,
+            opacity:1
+        })
+    );
+
+    ring.position.copy(sphere.position);
+    ring.rotation.x=Math.PI/2;
+    scene.add(ring);
+
+    effects.push({
+        sphere,
+        ring,
+        age:0,
+        duration:1.1
+    });
+
+    // Push nearby game blocks away
+
+    const radius=9;
+
+    blocks.forEach(block=>{
+
+        if(block.absorbed) return;
+
+        const dx=block.body.position.x-position.x;
+        const dy=block.body.position.y-position.y;
+        const dz=block.body.position.z-position.z;
+
+        const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
+
+        if(distance<radius && distance>0.1) {
+
+            const strength=(1-distance/radius)*18;
+
+            block.body.applyImpulse(
+                new CANNON.Vec3(
+                    dx/distance*strength,
+                    (dy/distance*strength)+strength*0.35,
+                    dz/distance*strength
+                ),
+                block.body.position
+            );
+
+        }
+
+    });
+
+    // Push other thrown objects away
+
+    balls.forEach(ball=>{
+
+        if(ball.absorbed || ball.type==="bomb") return;
+
+        const dx=ball.body.position.x-position.x;
+        const dy=ball.body.position.y-position.y;
+        const dz=ball.body.position.z-position.z;
+
+        const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
+
+        if(distance<radius && distance>0.1) {
+
+            const strength=(1-distance/radius)*18;
+
+            ball.body.applyImpulse(
+                new CANNON.Vec3(
+                    dx/distance*strength,
+                    dy/distance*strength+strength*0.3,
+                    dz/distance*strength
+                ),
+                ball.body.position
+            );
+
+        }
+
+    });
+
+}
+
+// ==================================
+// ENERGY ORB FRAGMENTS
+// ==================================
 
 function createEnergyFragments(position) {
 
-    for (let i = 0; i < 5; i++) {
+    for(let i=0;i<5;i++) {
 
-        const radius = 0.2;
+        const radius=0.2;
 
-        const mesh = new THREE.Mesh(
-            new THREE.SphereGeometry(radius, 20, 20),
+        const mesh=new THREE.Mesh(
+            new THREE.SphereGeometry(radius,20,20),
             new THREE.MeshStandardMaterial({
-                color: 0x00cfff,
-                emissive: 0x0088ff,
-                emissiveIntensity: 3,
-                roughness: 0.2
+                color:0x00cfff,
+                emissive:0x0088ff,
+                emissiveIntensity:3
             })
         );
 
-        mesh.castShadow = true;
-
-        mesh.position.set(
-            position.x,
-            position.y,
-            position.z
-        );
-
+        mesh.position.copy(position);
         scene.add(mesh);
 
-        const body = new CANNON.Body({
-            mass: 0.35,
-            shape: new CANNON.Sphere(radius),
-            position: new CANNON.Vec3(
-                position.x,
-                position.y,
-                position.z
+        const body=new CANNON.Body({
+            mass:0.35,
+            shape:new CANNON.Sphere(radius),
+            position:new CANNON.Vec3(
+                position.x,position.y,position.z
             ),
-            linearDamping: 0.02
+            linearDamping:0.02
         });
 
-        const angle = (i / 5) * Math.PI * 2;
+        const angle=(i/5)*Math.PI*2;
 
         body.velocity.set(
-            Math.cos(angle) * 12,
-            4 + Math.random() * 3,
-            Math.sin(angle) * 12
+            Math.cos(angle)*12,
+            5,
+            Math.sin(angle)*12
         );
 
         world.addBody(body);
 
         balls.push({
-            mesh,
-            body,
-            type: "energyMini",
-            active: false,
-            absorbed: false,
-            age: 0
+            mesh,body,
+            type:"energyMini",
+            age:0,
+            absorbed:false,
+            active:false
         });
 
     }
 
 }
 
-// =================================
+// ==================================
 // THROW OBJECT
-// =================================
-
-let score = 0;
+// ==================================
 
 function throwObject() {
 
-    const selected = document.getElementById("object").value;
-    const data = objects[selected];
-
-    const isBlackHole = selected === "blackhole";
+    const selected=document.getElementById("object").value;
+    const data=objects[selected];
 
     let geometry;
     let shape;
 
-    if (data.shape === "box") {
+    if(data.shape==="box") {
 
-        const s = data.size;
+        const s=data.size;
 
-        geometry = new THREE.BoxGeometry(s * 2, s * 2, s * 2);
+        geometry=new THREE.BoxGeometry(s*2,s*2,s*2);
+        shape=new CANNON.Box(new CANNON.Vec3(s,s,s));
 
-        shape = new CANNON.Box(
-            new CANNON.Vec3(s, s, s)
+    } else if(data.shape==="cylinder") {
+
+        geometry=new THREE.CylinderGeometry(
+            data.radius,data.radius,data.height,24
         );
 
-    } else if (data.shape === "cylinder") {
-
-        geometry = new THREE.CylinderGeometry(
-            data.radius,
-            data.radius,
-            data.height,
-            24
-        );
-
-        shape = new CANNON.Cylinder(
-            data.radius,
-            data.radius,
-            data.height,
-            24
+        shape=new CANNON.Cylinder(
+            data.radius,data.radius,data.height,24
         );
 
     } else {
 
-        geometry = new THREE.SphereGeometry(
-            data.radius,
-            32,
-            32
-        );
-
-        shape = new CANNON.Sphere(data.radius);
+        geometry=new THREE.SphereGeometry(data.radius,32,32);
+        shape=new CANNON.Sphere(data.radius);
 
     }
 
-    const material = new THREE.MeshStandardMaterial({
-        color: data.color,
-        metalness:
-            selected === "steel" || selected === "gold"
-            ? 0.8 : 0.1,
-        roughness: 0.35,
-        emissive: data.emissive || 0x000000,
-        emissiveIntensity: data.emissive ? 1.5 : 0
-    });
+    const mesh=new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+            color:data.color,
+            metalness:selected==="steel"||selected==="gold"?0.8:0.1,
+            roughness:0.35,
+            emissive:data.emissive||0x000000,
+            emissiveIntensity:data.emissive?2:0
+        })
+    );
 
-    const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow=true;
+    scene.add(mesh);
 
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    if(selected==="blackhole") makeBlackHole(mesh);
 
-    const direction = new THREE.Vector3();
+    if(selected==="bomb") {
 
+        const fuse=new THREE.Mesh(
+            new THREE.SphereGeometry(0.12,12,12),
+            new THREE.MeshBasicMaterial({color:0xff5533})
+        );
+
+        fuse.position.set(0,0.5,0);
+        mesh.add(fuse);
+
+        mesh.add(new THREE.PointLight(0xff6622,1.5,3));
+
+    }
+
+    const direction=new THREE.Vector3();
     camera.getWorldDirection(direction);
 
-    const start = camera.position.clone().add(
+    const start=camera.position.clone().add(
         direction.clone().multiplyScalar(2)
     );
 
     mesh.position.copy(start);
 
-    scene.add(mesh);
-
-    if (isBlackHole) {
-        makeBlackHole(mesh);
-    }
-
-    const body = new CANNON.Body({
-        mass: data.mass,
-        shape: shape,
-        position: new CANNON.Vec3(
-            start.x,
-            start.y,
-            start.z
-        ),
-        linearDamping: 0.05,
-        angularDamping: 0.15
+    const body=new CANNON.Body({
+        mass:data.mass,
+        shape,
+        position:new CANNON.Vec3(start.x,start.y,start.z),
+        linearDamping:0.05,
+        angularDamping:0.15
     });
 
-    const power = Number(
-        document.getElementById("power").value
-    );
+    const power=Number(document.getElementById("power").value);
 
     body.velocity.set(
-        direction.x * power,
-        direction.y * power,
-        direction.z * power
+        direction.x*power,
+        direction.y*power,
+        direction.z*power
     );
 
-    body.angularVelocity.set(2, 2, 2);
+    body.angularVelocity.set(2,2,2);
 
     world.addBody(body);
 
-    const item = {
-        mesh,
-        body,
-        type: selected,
-        active: false,
-        absorbed: false,
-        age: 0
+    const item={
+        mesh,body,
+        type:selected,
+        age:0,
+        active:false,
+        absorbed:false,
+        detonated:false
     };
 
-    // ENERGY ORB COLLISION
+    // ENERGY ORB
 
-    if (selected === "energy") {
+    if(selected==="energy") {
 
-        body.addEventListener("collide", event => {
+        body.addEventListener("collide",event=>{
 
-            if (item.absorbed) return;
+            if(item.absorbed) return;
 
-            const hitBuilding = blocks.some(
-                b => b.body === event.body && !b.absorbed
+            const hit=blocks.some(
+                b=>b.body===event.body&&!b.absorbed
             );
 
-            if (hitBuilding) {
+            if(hit) {
 
-                item.absorbed = true;
+                item.absorbed=true;
+                mesh.visible=false;
 
-                mesh.visible = false;
+                createEnergyFragments(body.position);
 
-                pendingEnergySplits.push({
-                    position: {
-                        x: body.position.x,
-                        y: body.position.y,
-                        z: body.position.z
-                    },
-                    item
-                });
+                world.removeBody(body);
 
             }
 
@@ -639,36 +795,62 @@ function throwObject() {
 
     }
 
-    // BLACK HOLE ACTIVATION
+    // BLACK HOLE
 
-    if (isBlackHole) {
+    if(selected==="blackhole") {
 
-        body.addEventListener("collide", event => {
+        body.addEventListener("collide",event=>{
 
-            if (item.active || item.absorbed) return;
+            if(item.active||item.absorbed) return;
 
-            const other = event.body;
+            const hit=
+                blocks.some(b=>b.body===event.body&&!b.absorbed)||
+                balls.some(b=>b!==item&&b.body===event.body&&!b.absorbed);
 
-            const hitObject =
-                blocks.some(b => b.body === other && !b.absorbed) ||
-                balls.some(b => b.body === other && b !== item && !b.absorbed);
+            if(!hit) return;
 
-            if (!hitObject) return;
+            item.active=true;
+            item.age=0;
 
-            // Freeze black hole at contact
-
-            item.active = true;
-            item.age = 0;
-
-            body.type = CANNON.Body.STATIC;
-            body.mass = 0;
+            body.type=CANNON.Body.STATIC;
+            body.mass=0;
             body.updateMassProperties();
-
             body.velocity.setZero();
             body.angularVelocity.setZero();
 
-            document.getElementById("status").textContent =
-                "BLACK HOLE ACTIVATED! 10 SECOND COUNTDOWN!";
+            document.getElementById("status").textContent=
+                "BLACK HOLE ACTIVE!";
+
+        });
+
+    }
+
+    // BOMB
+
+    if(selected==="bomb") {
+
+        body.addEventListener("collide",event=>{
+
+            if(item.detonated) return;
+
+            const hitBuilding=blocks.some(
+                b=>b.body===event.body&&!b.absorbed
+            );
+
+            if(hitBuilding) {
+
+                item.detonated=true;
+
+                createExplosion(body.position);
+
+                item.absorbed=true;
+                scene.remove(mesh);
+                world.removeBody(body);
+
+                document.getElementById("status").textContent=
+                    "BOMB DETONATED!";
+
+            }
 
         });
 
@@ -678,139 +860,89 @@ function throwObject() {
 
     score++;
 
-    document.getElementById("score").textContent = score;
+    document.getElementById("score").textContent=score;
 
 }
 
-// Queue for splitting energy orbs
-const pendingEnergySplits = [];
-
-// =================================
+// ==================================
 // BLACK HOLE GRAVITY
-// =================================
+// ==================================
 
 function updateBlackHoles(delta) {
 
-    balls.forEach(hole => {
+    balls.forEach(hole=>{
 
-        if (
-            hole.type !== "blackhole" ||
-            !hole.active ||
-            hole.absorbed
-        ) return;
+        if(hole.type!=="blackhole"||!hole.active||hole.absorbed) return;
 
-        // 10 SECOND TIMER
+        hole.age+=delta;
 
-        hole.age += delta;
+        if(hole.age>=10) {
 
-        if (hole.age >= 10) {
-
-            hole.absorbed = true;
+            hole.absorbed=true;
 
             scene.remove(hole.mesh);
             world.removeBody(hole.body);
 
-            document.getElementById("status").textContent =
-                "Black hole disappeared!";
+            document.getElementById("status").textContent=
+                "BLACK HOLE DISAPPEARED!";
 
             return;
 
         }
 
-        const center = hole.body.position;
+        const center=hole.body.position;
 
-        // Animate rings
+        hole.mesh.rotation.y+=delta*2.5;
 
-        hole.mesh.children.forEach(child => {
-
-            if (child.isMesh) {
-                child.rotation.y += delta * 2;
-            }
-
-        });
-
-        const targets = [
+        const targets=[
             ...blocks,
-            ...balls.filter(b => b !== hole)
+            ...balls.filter(b=>b!==hole)
         ];
 
-        targets.forEach(target => {
+        targets.forEach(target=>{
 
-            if (target.absorbed) return;
+            if(target.absorbed) return;
 
-            const body = target.body;
+            const body=target.body;
 
-            if (body.type === CANNON.Body.STATIC) return;
+            if(body.type===CANNON.Body.STATIC) return;
 
-            const dx = center.x - body.position.x;
-            const dy = center.y - body.position.y;
-            const dz = center.z - body.position.z;
+            const dx=center.x-body.position.x;
+            const dy=center.y-body.position.y;
+            const dz=center.z-body.position.z;
 
-            const distance = Math.sqrt(
-                dx * dx + dy * dy + dz * dz
-            );
+            const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
 
-            const gravityRadius = 14;
+            if(distance<14&&distance>0.05) {
 
-            if (distance < gravityRadius && distance > 0.05) {
+                const strength=Math.min(100,65/(distance+0.5));
 
-                // Stronger gravity closer to the centre
-
-                const strength = Math.min(
-                    180,
-                    180 / (distance + 0.5)
-                );
-
-                const direction = new CANNON.Vec3(
-                    dx / distance,
-                    dy / distance,
-                    dz / distance
-                );
-
-                const force = body.mass * strength;
+                const force=body.mass*strength;
 
                 body.applyForce(
                     new CANNON.Vec3(
-                        direction.x * force,
-                        direction.y * force,
-                        direction.z * force
+                        dx/distance*force,
+                        dy/distance*force,
+                        dz/distance*force
                     ),
                     body.position
                 );
 
-                // Limit maximum speed
+                const speed=body.velocity.length();
 
-                const speed = body.velocity.length();
-
-                if (speed > 35) {
-
-                    body.velocity.scale(
-                        35 / speed,
-                        body.velocity
-                    );
-
+                if(speed>35) {
+                    body.velocity.scale(35/speed,body.velocity);
                 }
 
             }
 
-            // SHRINK OBJECTS AS THEY APPROACH
-
-            if (distance < 2) {
-
-                const scale = Math.max(
-                    0.05,
-                    distance / 2
-                );
-
-                target.mesh.scale.setScalar(scale);
-
+            if(distance<2) {
+                target.mesh.scale.setScalar(Math.max(0.05,distance/2));
             }
 
-            // ABSORB OBJECT
+            if(distance<0.65) {
 
-            if (distance < 0.65) {
-
-                target.absorbed = true;
+                target.absorbed=true;
 
                 scene.remove(target.mesh);
                 world.removeBody(target.body);
@@ -819,200 +951,252 @@ function updateBlackHoles(delta) {
 
         });
 
-        hole.mesh.rotation.y += delta * 0.4;
-
     });
 
 }
 
-// =================================
-// UI CONTROLS
-// =================================
+// ==================================
+// EXPLOSION ANIMATION
+// ==================================
 
-document.getElementById("throw").onclick = throwObject;
+function updateEffects(delta) {
 
-document.getElementById("reset").onclick = () => {
+    effects.forEach(effect=>{
 
-    blocks.forEach(b => {
-        scene.remove(b.mesh);
-        world.removeBody(b.body);
+        effect.age+=delta;
+
+        const progress=Math.min(
+            1,effect.age/effect.duration
+        );
+
+        const scale=0.5+progress*9;
+
+        effect.sphere.scale.setScalar(scale);
+        effect.ring.scale.setScalar(scale);
+
+        effect.sphere.material.opacity=0.8*(1-progress);
+        effect.ring.material.opacity=1-progress;
+
     });
 
-    balls.forEach(b => {
-        scene.remove(b.mesh);
-        world.removeBody(b.body);
-    });
+    for(let i=effects.length-1;i>=0;i--) {
 
-    blocks = [];
-    balls = [];
+        if(effects[i].age>=effects[i].duration) {
 
-    pendingEnergySplits.length = 0;
+            scene.remove(effects[i].sphere);
+            scene.remove(effects[i].ring);
 
-    score = 0;
+            effects.splice(i,1);
 
-    document.getElementById("score").textContent = 0;
+        }
 
-    document.getElementById("status").textContent =
-        "World reset.";
+    }
 
-    buildBuilding();
+}
 
-};
+// ==================================
+// USER INTERFACE
+// ==================================
 
-document.getElementById("power").oninput = e => {
+document.getElementById("object").onchange=e=>{
 
-    document.getElementById("powerText").textContent =
-        "Power: " + e.target.value;
+    const data=objects[e.target.value];
 
-};
-
-document.getElementById("object").onchange = e => {
-
-    const selected = e.target.value;
-    const data = objects[selected];
-
-    document.getElementById("description").textContent =
+    document.getElementById("description").textContent=
         data.description;
 
-    document.getElementById("description").className =
-        selected === "blackhole" ? "special" : "";
-
-    document.getElementById("status").textContent =
-        selected === "blackhole"
-        ? "SPECIAL ITEM SELECTED."
-        : "Ready to play.";
+    document.getElementById("description").className=
+        e.target.value==="blackhole"||e.target.value==="bomb"
+        ?"special":"";
 
 };
 
-// =================================
-// CAMERA CONTROLS
-// =================================
+document.getElementById("power").oninput=e=>{
 
-let dragging = false;
-let previousX = 0;
-let previousY = 0;
+    document.getElementById("powerText").textContent=
+        "Power: "+e.target.value;
 
-let angle = Math.PI / 4;
-let elevation = 0.5;
-let distance = 23;
+};
+
+// ==================================
+// RESET CITY
+// ==================================
+
+document.getElementById("reset").onclick=()=>{
+
+    blocks.forEach(b=>{
+        scene.remove(b.mesh);
+        world.removeBody(b.body);
+    });
+
+    balls.forEach(b=>{
+        scene.remove(b.mesh);
+        world.removeBody(b.body);
+    });
+
+    effects.forEach(e=>{
+        scene.remove(e.sphere);
+        scene.remove(e.ring);
+    });
+
+    blocks=[];
+    balls=[];
+    effects=[];
+
+    score=0;
+
+    document.getElementById("score").textContent=0;
+    document.getElementById("status").textContent="City rebuilt!";
+
+    buildCity();
+
+};
+
+// ==================================
+// CAMERA
+// ==================================
+
+let dragging=false;
+let moved=false;
+
+let startX=0;
+let startY=0;
+let previousX=0;
+let previousY=0;
+
+let angle=0.55;
+let elevation=0.35;
+let distance=38;
 
 function updateCamera() {
 
     camera.position.set(
-        Math.sin(angle) * distance,
-        6 + elevation * distance,
-        Math.cos(angle) * distance
+        Math.sin(angle)*distance,
+        7+elevation*distance,
+        Math.cos(angle)*distance
     );
 
-    camera.lookAt(0, 3, 0);
+    camera.lookAt(0,6,0);
 
 }
 
 updateCamera();
 
-renderer.domElement.addEventListener("pointerdown", e => {
+renderer.domElement.style.cursor="crosshair";
+renderer.domElement.style.touchAction="none";
 
-    if (e.button !== 0) return;
+renderer.domElement.addEventListener("pointerdown",e=>{
 
-    dragging = true;
+    if(e.button!==0) return;
 
-    previousX = e.clientX;
-    previousY = e.clientY;
+    dragging=true;
+    moved=false;
+
+    startX=previousX=e.clientX;
+    startY=previousY=e.clientY;
+
+    renderer.domElement.setPointerCapture(e.pointerId);
 
 });
 
-window.addEventListener("pointerup", () => {
-    dragging = false;
+renderer.domElement.addEventListener("pointermove",e=>{
+
+    if(!dragging) return;
+
+    const dx=e.clientX-previousX;
+    const dy=e.clientY-previousY;
+
+    if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) {
+        moved=true;
+    }
+
+    if(moved) {
+
+        angle-=dx*0.005;
+
+        elevation=Math.max(
+            0.05,
+            Math.min(0.9,elevation+dy*0.003)
+        );
+
+        updateCamera();
+
+    }
+
+    previousX=e.clientX;
+    previousY=e.clientY;
+
 });
 
-window.addEventListener("pointermove", e => {
+renderer.domElement.addEventListener("pointerup",e=>{
 
-    if (!dragging) return;
+    if(!dragging) return;
 
-    angle -= (e.clientX - previousX) * 0.005;
+    if(!moved) throwObject();
 
-    elevation = Math.max(
-        0.05,
-        Math.min(
-            0.9,
-            elevation + (e.clientY - previousY) * 0.003
-        )
+    dragging=false;
+
+});
+
+renderer.domElement.addEventListener("pointercancel",()=>{
+    dragging=false;
+});
+
+renderer.domElement.addEventListener("lostpointercapture",()=>{
+    dragging=false;
+});
+
+renderer.domElement.addEventListener("wheel",e=>{
+
+    distance=Math.max(
+        15,
+        Math.min(65,distance+e.deltaY*0.025)
     );
-
-    previousX = e.clientX;
-    previousY = e.clientY;
 
     updateCamera();
 
-});
+},{passive:true});
 
-window.addEventListener("wheel", e => {
-
-    distance = Math.max(
-        9,
-        Math.min(45, distance + e.deltaY * 0.02)
-    );
-
-    updateCamera();
-
-});
-
-// =================================
+// ==================================
 // ANIMATION
-// =================================
+// ==================================
 
-const clock = new THREE.Clock();
+const clock=new THREE.Clock();
 
 function animate() {
 
     requestAnimationFrame(animate);
 
-    const delta = Math.min(clock.getDelta(), 0.05);
+    const delta=Math.min(clock.getDelta(),0.05);
 
-    world.step(1 / 60, delta, 3);
-
-    // PROCESS ENERGY ORB SPLITS
-
-    pendingEnergySplits.splice(0).forEach(split => {
-
-        world.removeBody(split.item.body);
-
-        createEnergyFragments(split.position);
-
-    });
-
-    // UPDATE BLACK HOLES
+    world.step(1/60,delta,3);
 
     updateBlackHoles(delta);
+    updateEffects(delta);
 
-    // UPDATE BUILDING
+    blocks.forEach(b=>{
 
-    blocks.forEach(b => {
-
-        if (b.absorbed) return;
+        if(b.absorbed) return;
 
         b.mesh.position.copy(b.body.position);
         b.mesh.quaternion.copy(b.body.quaternion);
 
     });
 
-    // UPDATE THROWN OBJECTS
+    balls.forEach(b=>{
 
-    balls.forEach(b => {
-
-        if (b.absorbed) return;
+        if(b.absorbed) return;
 
         b.mesh.position.copy(b.body.position);
         b.mesh.quaternion.copy(b.body.quaternion);
 
-        // Small energy orb lifetime
-        if (b.type === "energyMini") {
+        if(b.type==="energyMini") {
 
-            b.age += delta;
+            b.age+=delta;
 
-            if (b.age > 8) {
+            if(b.age>8) {
 
-                b.absorbed = true;
+                b.absorbed=true;
 
                 scene.remove(b.mesh);
                 world.removeBody(b.body);
@@ -1023,21 +1207,17 @@ function animate() {
 
     });
 
-    renderer.render(scene, camera);
+    renderer.render(scene,camera);
 
 }
 
-animate();
+// ==================================
+// RESIZE
+// ==================================
 
-// =================================
-// RESPONSIVE SCREEN
-// =================================
+window.addEventListener("resize",()=>{
 
-window.addEventListener("resize", () => {
-
-    camera.aspect =
-        window.innerWidth / window.innerHeight;
-
+    camera.aspect=window.innerWidth/window.innerHeight;
     camera.updateProjectionMatrix();
 
     renderer.setSize(
@@ -1047,7 +1227,11 @@ window.addEventListener("resize", () => {
 
 });
 
-console.log("BLOCK BREAKER 3D READY!");
+animate();
+
+document.getElementById("loading").style.display="none";
+
+console.log("CITY CRUSHER 3D READY!");
 
 </script>
 
