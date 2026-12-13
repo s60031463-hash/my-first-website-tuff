@@ -4,1235 +4,941 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>City Crusher 3D</title>
+<title>J.A.R.V.I.S Interface</title>
 
 <style>
-* { box-sizing:border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700&display=swap');
+
+:root {
+  --cyan: #00eaff;
+  --blue: #087bff;
+  --bg: #020914;
+  --panel: rgba(3, 15, 32, .88);
+  --border: rgba(0, 225, 255, .48);
+}
+
+* { box-sizing: border-box; }
 
 body {
-    margin:0;
-    overflow:hidden;
-    background:#101827;
-    color:white;
-    font-family:Arial,sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 55%, #06274a 0%, #031426 35%, #010711 75%);
+  color: #a8faff;
+  font-family: 'Share Tech Mono', monospace;
 }
 
-canvas { display:block; }
-
-#ui {
-    position:absolute;
-    z-index:5;
-    top:15px;
-    left:15px;
-    width:270px;
-    max-height:calc(100vh - 30px);
-    overflow-y:auto;
-    padding:18px;
-    border:1px solid #40516a;
-    border-radius:16px;
-    background:#101827ed;
-    backdrop-filter:blur(12px);
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background: repeating-linear-gradient(
+    transparent 0px, transparent 3px,
+    rgba(0,220,255,.08) 4px
+  );
+  z-index: 10;
 }
 
-h2 { margin:0 0 5px; font-size:21px; }
-p { color:#b8c7d9; font-size:13px; line-height:1.4; }
-
-select {
-    width:100%;
-    padding:12px;
-    background:#26364d;
-    color:white;
-    border:1px solid #52677b;
-    border-radius:8px;
-    margin-top:7px;
+.topbar {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-button {
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    border:0;
-    border-radius:9px;
-    background:#38bdf8;
-    font-weight:bold;
-    cursor:pointer;
+.logo {
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
 }
 
-button:hover { background:#7dd3fc; }
-
-#power {
-    width:100%;
-    accent-color:#38bdf8;
+.actions {
+  display: flex;
+  gap: 10px;
 }
 
-#description {
-    min-height:36px;
+.small-btn {
+  background: rgba(0,20,40,.8);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
 }
 
-#status {
-    color:#c4a0ff;
-    font-size:12px;
+.small-btn:hover {
+  background: rgba(0,220,255,.15);
 }
 
-#info {
-    position:absolute;
-    bottom:15px;
-    left:50%;
-    transform:translateX(-50%);
-    padding:12px 18px;
-    border-radius:12px;
-    background:#101827e8;
-    font-size:12px;
-    text-align:center;
-    white-space:nowrap;
+.layout {
+  position: absolute;
+  inset: 35px 20px 15px;
+  display: grid;
+  grid-template-columns: 294px minmax(300px, 1fr) 294px;
+  gap: 16px;
 }
 
-#loading {
-    position:absolute;
-    inset:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#101827;
-    z-index:20;
-    font-size:20px;
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
 }
 
-.special { color:#d8a5ff; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 0 16px rgba(0,220,255,.07),
+              inset 0 0 15px rgba(0,100,255,.05);
+  position: relative;
+}
 
-@media(max-width:600px) {
-    #ui {
-        width:220px;
-        padding:12px;
-        top:8px;
-        left:8px;
-        max-height:70vh;
-    }
-    #info { font-size:10px; }
+.panel:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 20px;
+  height: 9px;
+  border-top: 1px solid var(--cyan);
+  border-right: 1px solid var(--cyan);
+  border-radius: 0 10px 0 0;
+}
+
+.panel-title {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-bottom: 17px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan);
+  margin-right: 7px;
+}
+
+.tag {
+  border: 1px solid rgba(0,230,255,.3);
+  background: rgba(0,220,255,.08);
+  padding: 3px 6px;
+  font-size: 8px;
+}
+
+.clock {
+  font-size: 20px;
+  font-family: Orbitron;
+  color: #c5fbff;
+  margin: 9px 0;
+}
+
+.sub {
+  font-size: 9px;
+  color: #558b9e;
+}
+
+.status-circle {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 15px rgba(0,220,255,.25);
+}
+
+.status-circle:after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--cyan);
+}
+
+.timestamp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric {
+  background: rgba(10,30,52,.7);
+  padding: 10px;
+  border: 1px solid rgba(0,180,255,.13);
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #55b4c8;
+}
+
+.metric strong {
+  font-family: Orbitron;
+  font-size: 12px;
+  color: #a3ffff;
+}
+
+.bar {
+  height: 4px;
+  background: #11263c;
+  margin-top: 9px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #007dff, #00faff);
+  box-shadow: 0 0 10px var(--cyan);
+  transition: width 1s;
+}
+
+.env-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 9px;
+}
+
+.env-row span:first-child { color: #48a5b9; }
+.env-row span:last-child { color: #c7faff; }
+
+.center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.transmission {
+  position: absolute;
+  top: 15px;
+  width: min(370px, 90%);
+  padding: 17px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(1,8,22,.85);
+  box-shadow: 0 0 20px rgba(0,220,255,.12);
+  z-index: 2;
+}
+
+.transmission small {
+  display: block;
+  color: #3eafc4;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+#transmissionText {
+  font-size: 14px;
+  color: #d2fbff;
+}
+
+.core-area {
+  position: absolute;
+  inset: 110px 0 85px;
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 650px;
+}
+
+.mic-area {
+  position: absolute;
+  bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.mic {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #00eaff;
+  background: radial-gradient(circle, #0c4b66, #021323);
+  color: var(--cyan);
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--cyan),
+              0 0 35px rgba(0,220,255,.35),
+              inset 0 0 15px rgba(0,220,255,.4);
+  transition: .25s;
+}
+
+.mic:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px var(--cyan);
+}
+
+.mic.listening {
+  background: #075d72;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 45px #00eaff,
+                0 0 80px rgba(0,220,255,.6);
+  }
+}
+
+.mic-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #48b8ca;
+}
+
+.right {
+  min-width: 0;
+  z-index: 2;
+}
+
+.terminal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.logs {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.log {
+  background: rgba(10,32,52,.75);
+  border: 1px solid rgba(0,210,255,.22);
+  border-radius: 8px;
+  padding: 11px;
+  margin-bottom: 9px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #b5e5ed;
+  overflow-wrap: anywhere;
+}
+
+.log.user {
+  background: rgba(20,30,54,.85);
+  border-color: rgba(120,140,255,.2);
+}
+
+.log-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--cyan);
+  font-size: 8px;
+  margin-bottom: 6px;
+}
+
+.log.user .log-head { color: #a6b5ff; }
+
+.command-area {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 95%);
+  display: flex;
+  gap: 6px;
+}
+
+.command-area input {
+  min-width: 0;
+  flex: 1;
+  background: rgba(2,15,30,.95);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: white;
+  padding: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.command-area button {
+  background: #06334a;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+@media(max-width: 850px) {
+  body { overflow: auto; height: auto; min-height: 100vh; }
+  .layout {
+    position: relative;
+    inset: auto;
+    padding: 60px 12px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .center { height: 480px; order: -1; }
+  .core-area { inset: 100px 0 80px; }
+  .mic-area { bottom: 0; }
+  .right { height: 350px; }
+  .left { display: grid; grid-template-columns: 1fr 1fr; }
+  .command-area { bottom: 5px; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="loading">LOADING CITY CRUSHER 3D...</div>
-
-<div id="ui">
-    <h2>CITY CRUSHER 3D</h2>
-    <p>3D PHYSICS SANDBOX</p>
-
-    <label>SELECT OBJECT</label>
-
-    <select id="object">
-        <option value="rubber">🔴 Rubber Ball</option>
-        <option value="steel">⚙️ Steel Sphere</option>
-        <option value="beach">🏖️ Beach Ball</option>
-        <option value="wood">🟫 Wooden Cube</option>
-        <option value="energy">🔵 Energy Orb</option>
-        <option value="football">⚽ Football</option>
-        <option value="gold">🟡 Gold Cylinder</option>
-        <option value="mega">🟣 Mega Ball</option>
-        <option value="crate">📦 Supply Crate</option>
-        <option value="blackhole">🌌 BLACK HOLE</option>
-        <option value="bomb">💣 BOMB</option>
-    </select>
-
-    <p id="description">A lightweight bouncy ball.</p>
-
-    <label>THROW POWER</label>
-    <input id="power" type="range" min="10" max="40" value="25">
-    <p id="powerText">Power: 25</p>
-
-    <button id="reset">RESET CITY</button>
-
-    <p>Objects thrown: <span id="score">0</span></p>
-    <p id="status">Ready to play.</p>
+<div class="topbar">
+  <div>
+    <div class="logo">● MARK-LXXXV // JARVIS</div>
+    <div class="sub">SYS_ONLINE // VOICE DETECT</div>
+  </div>
+  <div class="actions">
+    <button class="small-btn" onclick="toggleLogs()">HIDE LOGS</button>
+    <button class="small-btn" onclick="terminate()" style="color:#ff637a;border-color:#ff637a">TERMINATE ×</button>
+  </div>
 </div>
 
-<div id="info">
-    CLICK TO THROW · DRAG TO ROTATE · SCROLL TO ZOOM
+<div class="layout">
+
+<!-- LEFT SYSTEM PANELS -->
+<aside class="left">
+
+  <section class="panel">
+    <div class="panel-title">
+      <span><i class="dot"></i>JARVIS // TEMPORAL_SYNC</span>
+      <span class="tag">CHRONO_LOCK</span>
+    </div>
+    <div class="timestamp-row">
+      <div>
+        <div class="sub">SYSTEM TIMESTAMP</div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="sub" id="date">Loading...</div>
+      </div>
+      <div class="status-circle"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">
+      <span><i class="dot"></i>SYS_HARDWARE</span>
+      <span class="tag">TELEMETRY</span>
+    </div>
+
+    <div class="metric">
+      <div class="metric-top">
+        <span>CPU LOAD (12 CORES)</span>
+        <strong id="cpu">23.8%</strong>
+      </div>
+      <div class="bar"><span id="cpuBar" style="width:24%"></span></div>
+      <div class="metric-top" style="margin-top:9px">
+        <span>CORE TEMP</span><strong>0.8°C</strong>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-top">
+        <span>RAM (7.9 GB)</span>
+        <strong id="ram">65.3%</strong>
+      </div>
+      <div class="bar"><span id="ramBar" style="width:65%"></span></div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-top">
+        <span>GPU LOAD</span><strong>N/A</strong>
+      </div>
+      <div class="bar"><span style="width:0%"></span></div>
+      <div class="sub" style="margin-top:8px">
+        Browser GPU telemetry unavailable.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">
+      <span><i class="dot"></i>ENV_TELEMETRY</span>
+      <span class="tag">GLOBAL_NODE</span>
+    </div>
+    <div class="env-row">
+      <span>LOCATION</span><span>LOCAL NODE</span>
+    </div>
+    <div class="env-row">
+      <span>WEATHER</span><span>Not connected</span>
+    </div>
+    <div class="env-row">
+      <span>VISITOR IP</span><span>127.0.0.1</span>
+    </div>
+  </section>
+
+</aside>
+
+<!-- CENTRE AI CORE -->
+<main class="center">
+
+  <div class="transmission">
+    <small>LATEST TRANSMISSION</small>
+    <div id="transmissionText">All systems online, Boss.</div>
+  </div>
+
+  <div class="core-area">
+    <canvas id="core"></canvas>
+  </div>
+
+  <div class="mic-area">
+    <button class="mic" id="mic" onclick="toggleVoice()">🎙</button>
+    <div class="mic-label" id="micLabel">ACTIVATE VOICE</div>
+  </div>
+
+  <div class="command-area">
+    <input id="command" placeholder="Enter a command..." 
+      onkeydown="if(event.key==='Enter') sendCommand()">
+    <button onclick="sendCommand()">SEND ↗</button>
+  </div>
+
+</main>
+
+<!-- RIGHT TERMINAL -->
+<aside class="right" id="rightPanel">
+  <section class="panel terminal">
+    <div class="panel-title">
+      <span><i class="dot"></i>JARVIS // TERMINAL_FEED</span>
+      <span class="sub">LIVE_LOGS</span>
+    </div>
+
+    <div class="logs" id="logs">
+      <div class="log">
+        <div class="log-head">
+          <span>◆ JARVIS_AI</span><span>INITIALIZED</span>
+        </div>
+        All systems online and operational, Boss.
+      </div>
+    </div>
+  </section>
+</aside>
+
 </div>
 
-<script type="module">
+<script>
+// ======================================
+// JARVIS SETTINGS
+// ======================================
 
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// Leave empty for local demo mode.
+// Connect your own secure AI backend here later.
+const AI_ENDPOINT = "";
 
-import * as CANNON from
-'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
+// ======================================
+// CLOCK
+// ======================================
 
-// ==================================
-// SCENE
-// ==================================
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString();
+  document.getElementById("date").textContent =
+    now.toDateString();
+}
+setInterval(updateClock, 1000);
+updateClock();
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x91b8d7);
-scene.fog = new THREE.Fog(0x91b8d7,55,115);
+// Simulated telemetry. These are visual estimates,
+// NOT actual hardware readings.
+setInterval(() => {
+  let cpu = 15 + Math.random() * 35;
+  let ram = 50 + Math.random() * 30;
 
-const camera = new THREE.PerspectiveCamera(
-    60,window.innerWidth/window.innerHeight,0.1,200
-);
+  document.getElementById("cpu").textContent = cpu.toFixed(1) + "%";
+  document.getElementById("ram").textContent = ram.toFixed(1) + "%";
+  document.getElementById("cpuBar").style.width = cpu + "%";
+  document.getElementById("ramBar").style.width = ram + "%";
+}, 2500);
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// ======================================
+// TERMINAL
+// ======================================
 
-document.body.appendChild(renderer.domElement);
+function addLog(sender, message) {
+  const logs = document.getElementById("logs");
+  const div = document.createElement("div");
 
-// ==================================
-// LIGHTING
-// ==================================
+  div.className = "log " + (sender === "YOU" ? "user" : "");
+  
+  const head = document.createElement("div");
+  head.className = "log-head";
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x536477,2));
+  const name = document.createElement("span");
+  name.textContent = sender === "YOU" ? "> USER_COMMAND" : "◆ JARVIS_AI";
 
-const sun = new THREE.DirectionalLight(0xffffff,2.5);
-sun.position.set(-20,35,20);
-sun.castShadow=true;
-scene.add(sun);
+  const time = document.createElement("span");
+  time.textContent = new Date().toLocaleTimeString();
 
-// ==================================
-// PHYSICS
-// ==================================
+  head.append(name, time);
 
-const world = new CANNON.World({
-    gravity:new CANNON.Vec3(0,-9.82,0)
-});
+  const content = document.createElement("div");
+  content.textContent = message;
 
-world.broadphase = new CANNON.SAPBroadphase(world);
-world.allowSleep = true;
-
-// ==================================
-// GROUND
-// ==================================
-
-const ground = new THREE.Mesh(
-    new THREE.BoxGeometry(120,1,120),
-    new THREE.MeshStandardMaterial({color:0x465568})
-);
-
-ground.position.y=-0.5;
-ground.receiveShadow=true;
-scene.add(ground);
-
-const groundBody = new CANNON.Body({
-    mass:0,
-    shape:new CANNON.Box(new CANNON.Vec3(60,0.5,60)),
-    position:new CANNON.Vec3(0,-0.5,0)
-});
-
-world.addBody(groundBody);
-
-// Road markings
-const road = new THREE.Mesh(
-    new THREE.BoxGeometry(120,0.03,8),
-    new THREE.MeshStandardMaterial({color:0x252e3b})
-);
-road.position.set(0,0.02,0);
-scene.add(road);
-
-for(let x=-55;x<60;x+=8) {
-    const line = new THREE.Mesh(
-        new THREE.BoxGeometry(4,0.04,0.18),
-        new THREE.MeshBasicMaterial({color:0xf5d66b})
-    );
-    line.position.set(x,0.05,0);
-    scene.add(line);
+  div.append(head, content);
+  logs.appendChild(div);
+  logs.scrollTop = logs.scrollHeight;
 }
 
-// ==================================
-// GAME DATA
-// ==================================
-
-let blocks=[];
-let balls=[];
-let effects=[];
-let score=0;
-
-const objects={
-
-rubber:{
-    description:"A bouncy red rubber ball.",
-    color:0xf04444,mass:1,radius:0.45
-},
-
-steel:{
-    description:"A heavy metallic sphere.",
-    color:0x8997a8,mass:12,radius:0.55
-},
-
-beach:{
-    description:"A large lightweight beach ball.",
-    color:0xffbd38,mass:0.5,radius:0.7
-},
-
-wood:{
-    description:"A solid wooden cube.",
-    color:0x9b633b,mass:2,shape:"box",size:0.55
-},
-
-energy:{
-    description:"Splits into five smaller energy orbs on impact.",
-    color:0x00cfff,mass:2,radius:0.45,
-    emissive:0x0066ff
-},
-
-football:{
-    description:"A football with a bouncy surface.",
-    color:0xeeeeee,mass:1.5,radius:0.48
-},
-
-gold:{
-    description:"A heavy gold cylinder.",
-    color:0xffc928,mass:5,
-    shape:"cylinder",radius:0.45,height:1
-},
-
-mega:{
-    description:"A huge purple sphere.",
-    color:0x9d55e9,mass:4,radius:0.85
-},
-
-crate:{
-    description:"A chunky supply crate.",
-    color:0xd18b43,mass:3,shape:"box",size:0.6
-},
-
-blackhole:{
-    description:"Pulls nearby objects in and disappears after 10 seconds.",
-    color:0x080014,mass:8,radius:0.65
-},
-
-bomb:{
-    description:"A game bomb that creates a powerful visual physics blast.",
-    color:0x242832,mass:5,radius:0.5
+function updateTransmission(message) {
+  document.getElementById("transmissionText").textContent = message;
 }
 
-};
+// ======================================
+// VOICE RECOGNITION
+// ======================================
 
-// ==================================
-// BUILDING BLOCKS
-// ==================================
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function addBuildingBlock(x,y,z,color) {
+let recognition = null;
+let listening = false;
 
-    const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.95,0.95,0.95),
-        new THREE.MeshStandardMaterial({
-            color,
-            roughness:0.75
-        })
-    );
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = "en-US";
 
-    mesh.position.set(x,y,z);
-    mesh.castShadow=true;
-    mesh.receiveShadow=true;
-    scene.add(mesh);
+  recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+    document.getElementById("command").value = text;
+    addLog("YOU", text);
+    processCommand(text);
+  };
 
-    const body = new CANNON.Body({
-        mass:1,
-        shape:new CANNON.Box(
-            new CANNON.Vec3(0.475,0.475,0.475)
-        ),
-        position:new CANNON.Vec3(x,y,z),
-        linearDamping:0.12,
-        angularDamping:0.2
+  recognition.onend = () => {
+    listening = false;
+    updateMic();
+  };
+
+  recognition.onerror = (event) => {
+    listening = false;
+    updateMic();
+    updateTransmission("Voice recognition error: " + event.error);
+  };
+}
+
+function toggleVoice() {
+  if (!recognition) {
+    updateTransmission("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  if (listening) {
+    recognition.stop();
+    return;
+  }
+
+  try {
+    listening = true;
+    updateMic();
+    updateTransmission("Listening for your command...");
+    recognition.start();
+  } catch(e) {
+    listening = false;
+    updateMic();
+    updateTransmission("Microphone unavailable. Please try again.");
+  }
+}
+
+function updateMic() {
+  const mic = document.getElementById("mic");
+  const label = document.getElementById("micLabel");
+
+  mic.classList.toggle("listening", listening);
+  label.textContent = listening ? "LISTENING..." : "ACTIVATE VOICE";
+}
+
+// ======================================
+// JARVIS VOICE
+// ======================================
+
+function speak(message) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.rate = 0.92;
+  speech.pitch = 0.85;
+  speech.volume = 1;
+
+  speech.onstart = () => {
+    updateTransmission("JARVIS is speaking...");
+    document.getElementById("core").dataset.talking = "true";
+  };
+
+  speech.onend = () => {
+    document.getElementById("core").dataset.talking = "false";
+    updateTransmission("Awaiting further instructions.");
+  };
+
+  speechSynthesis.speak(speech);
+}
+
+// ======================================
+// COMMAND PROCESSING
+// ======================================
+
+async function sendCommand() {
+  const input = document.getElementById("command");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  input.value = "";
+  addLog("YOU", text);
+  await processCommand(text);
+}
+
+async function processCommand(text) {
+  updateTransmission("Processing your request...");
+
+  if (AI_ENDPOINT) {
+    try {
+      const response = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: text})
+      });
+
+      if (!response.ok) throw new Error("AI server error");
+
+      const data = await response.json();
+      const answer = data.reply || data.message;
+
+      if (!answer) throw new Error("No AI response received");
+
+      addLog("JARVIS", answer);
+      updateTransmission(answer);
+      speak(answer);
+      return;
+
+    } catch(error) {
+      console.error(error);
+      const answer = "I'm unable to reach my AI connection at the moment.";
+      addLog("JARVIS", answer);
+      updateTransmission(answer);
+      speak(answer);
+      return;
+    }
+  }
+
+  // LOCAL DEMONSTRATION MODE
+  const lower = text.toLowerCase();
+  let answer = "";
+
+  if (lower.includes("hello") || lower.includes("hi jarvis")) {
+    answer = "Good day, Boss. All systems are operational. How may I assist you?";
+
+  } else if (lower.includes("time")) {
+    answer = "The current time is " + new Date().toLocaleTimeString() + ".";
+
+  } else if (lower.includes("date")) {
+    answer = "Today is " + new Date().toDateString() + ".";
+
+  } else if (lower.includes("your name") || lower.includes("who are you")) {
+    answer = "I am JARVIS. Just A Rather Very Intelligent System. Your personal AI assistant.";
+
+  } else if (lower.includes("status") || lower.includes("system")) {
+    answer = "All primary interface systems are online. Voice recognition is ready and the holographic core is operational.";
+
+  } else if (lower.includes("thank")) {
+    answer = "You're very welcome, Boss. Always a pleasure.";
+
+  } else if (lower.includes("who created you")) {
+    answer = "I was designed to assist you, Boss. Think of me as your personal digital assistant.";
+
+  } else if (lower.includes("joke")) {
+    answer = "Why did the computer go to the doctor? Because it had a virus. Rather unfortunate, Boss.";
+
+  } else if (lower.includes("help")) {
+    answer = "I can currently respond to basic commands including time, date, system status and general interface controls. Full AI intelligence requires an AI server connection.";
+
+  } else if (lower.includes("stop") || lower.includes("quiet")) {
+    speechSynthesis.cancel();
+    answer = "Voice output disabled, Boss.";
+
+  } else {
+    answer = "I have received your command, Boss. My full AI intelligence is not connected yet. Please connect an AI backend to enable open-ended conversations.";
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 450));
+
+  addLog("JARVIS", answer);
+  updateTransmission(answer);
+  speak(answer);
+}
+
+// ======================================
+// INTERFACE CONTROLS
+// ======================================
+
+let logsVisible = true;
+
+function toggleLogs() {
+  logsVisible = !logsVisible;
+  document.getElementById("rightPanel").style.visibility =
+    logsVisible ? "visible" : "hidden";
+}
+
+function terminate() {
+  if (!confirm("Are you sure you want to terminate JARVIS?")) return;
+
+  if (recognition && listening) recognition.stop();
+  speechSynthesis.cancel();
+
+  listening = false;
+  updateMic();
+  updateTransmission("SYSTEM SHUTDOWN");
+  addLog("JARVIS", "System shutdown initiated.");
+}
+
+// ======================================
+// 3D PARTICLE CORE
+// ======================================
+
+const canvas = document.getElementById("core");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let rotation = 0;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+
+function createParticles() {
+  particles = [];
+
+  for (let i = 0; i < 1700; i++) {
+    const phi = Math.acos(2 * Math.random() - 1);
+    const theta = Math.random() * Math.PI * 2;
+
+    particles.push({
+      x: Math.sin(phi) * Math.cos(theta),
+      y: Math.cos(phi),
+      z: Math.sin(phi) * Math.sin(theta),
+      size: Math.random() * 1.5 + .3,
+      alpha: Math.random() * .65 + .25
     });
-
-    body.sleepSpeedLimit=0.2;
-    world.addBody(body);
-
-    const block={mesh,body,absorbed:false};
-
-    blocks.push(block);
-
-    return block;
+  }
 }
-
-// ==================================
-// CITY BUILDINGS
-// ==================================
-
-function buildBuilding(cx,cz,floors,width,depth) {
-
-    const wallColor=0xb9b9b5;
-    const glassColor=0x253f59;
-    const trimColor=0x555b69;
-
-    const height=floors*3;
-
-    // Walls and windows
-
-    for(let y=0;y<height;y++) {
-
-        for(let x=0;x<width;x++) {
-
-            // Front and back walls
-            for(const side of [-1,1]) {
-
-                let isWindow =
-                    y%3!==0 &&
-                    x%2===1;
-
-                let color=isWindow ? glassColor : wallColor;
-
-                addBuildingBlock(
-                    cx-width/2+0.5+x,
-                    y+0.5,
-                    cz+side*(depth/2),
-                    color
-                );
-
-            }
-
-        }
-
-        // Side walls
-
-        for(let z=0;z<depth;z++) {
-
-            const isWindow =
-                y%3!==0 && z%2===1;
-
-            const color=isWindow ? glassColor : wallColor;
-
-            for(const side of [-1,1]) {
-
-                addBuildingBlock(
-                    cx+side*(width/2),
-                    y+0.5,
-                    cz-depth/2+0.5+z,
-                    color
-                );
-
-            }
-
-        }
-
-    }
-
-    // Floor dividers and roof
-    for(let y=0;y<=floors;y++) {
-
-        for(let x=0;x<width;x++) {
-
-            addBuildingBlock(
-                cx-width/2+0.5+x,
-                y*3,
-                cz,
-                trimColor
-            );
-
-        }
-
-    }
-
-    // Roof structure
-    for(let x=0;x<width;x++) {
-        for(let z=0;z<depth;z++) {
-
-            addBuildingBlock(
-                cx-width/2+0.5+x,
-                height+0.5,
-                cz-depth/2+0.5+z,
-                0x414b5a
-            );
-
-        }
-    }
-
-    // Rooftop sign
-    const sign = new THREE.Mesh(
-        new THREE.BoxGeometry(2.5,0.8,0.25),
-        new THREE.MeshStandardMaterial({color:0x38bdf8})
-    );
-
-    sign.position.set(cx,height+1.3,cz);
-    scene.add(sign);
-
-    // Door decoration
-    const door = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1,2,0.08),
-        new THREE.MeshStandardMaterial({color:0x60422f})
-    );
-
-    door.position.set(cx,1,cz+depth/2+0.1);
-    scene.add(door);
-
-}
-
-// ==================================
-// BUILD THE CITY
-// ==================================
-
-function buildCity() {
-
-    buildBuilding(-11,0,5,5,4);
-    buildBuilding(0,0,7,6,5);
-    buildBuilding(12,0,4,5,4);
-
-    buildBuilding(-11,15,3,4,4);
-    buildBuilding(1,15,5,5,4);
-    buildBuilding(12,15,6,5,5);
-
-    buildBuilding(-20,-14,4,5,4);
-    buildBuilding(-5,-14,3,4,4);
-    buildBuilding(10,-14,4,5,4);
-
-}
-
-buildCity();
-
-// ==================================
-// BLACK HOLE VISUALS
-// ==================================
-
-function makeBlackHole(mesh) {
-
-    const ring1=new THREE.Mesh(
-        new THREE.TorusGeometry(0.9,0.09,12,64),
-        new THREE.MeshBasicMaterial({color:0xa855f7})
-    );
-
-    ring1.rotation.x=0.8;
-    mesh.add(ring1);
-
-    const ring2=new THREE.Mesh(
-        new THREE.TorusGeometry(1.15,0.035,8,64),
-        new THREE.MeshBasicMaterial({color:0x38bdf8})
-    );
-
-    ring2.rotation.x=-0.7;
-    mesh.add(ring2);
-
-    mesh.add(new THREE.PointLight(0x9933ff,5,15));
-
-}
-
-// ==================================
-// GAME EXPLOSION EFFECT
-// ==================================
-
-function createExplosion(position) {
-
-    const sphere=new THREE.Mesh(
-        new THREE.SphereGeometry(0.5,24,24),
-        new THREE.MeshBasicMaterial({
-            color:0xff8a32,
-            transparent:true,
-            opacity:0.8,
-            depthWrite:false
-        })
-    );
-
-    sphere.position.set(position.x,position.y,position.z);
-    scene.add(sphere);
-
-    const ring=new THREE.Mesh(
-        new THREE.TorusGeometry(1,0.12,8,48),
-        new THREE.MeshBasicMaterial({
-            color:0xffd45c,
-            transparent:true,
-            opacity:1
-        })
-    );
-
-    ring.position.copy(sphere.position);
-    ring.rotation.x=Math.PI/2;
-    scene.add(ring);
-
-    effects.push({
-        sphere,
-        ring,
-        age:0,
-        duration:1.1
-    });
-
-    // Push nearby game blocks away
-
-    const radius=9;
-
-    blocks.forEach(block=>{
-
-        if(block.absorbed) return;
-
-        const dx=block.body.position.x-position.x;
-        const dy=block.body.position.y-position.y;
-        const dz=block.body.position.z-position.z;
-
-        const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
-
-        if(distance<radius && distance>0.1) {
-
-            const strength=(1-distance/radius)*18;
-
-            block.body.applyImpulse(
-                new CANNON.Vec3(
-                    dx/distance*strength,
-                    (dy/distance*strength)+strength*0.35,
-                    dz/distance*strength
-                ),
-                block.body.position
-            );
-
-        }
-
-    });
-
-    // Push other thrown objects away
-
-    balls.forEach(ball=>{
-
-        if(ball.absorbed || ball.type==="bomb") return;
-
-        const dx=ball.body.position.x-position.x;
-        const dy=ball.body.position.y-position.y;
-        const dz=ball.body.position.z-position.z;
-
-        const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
-
-        if(distance<radius && distance>0.1) {
-
-            const strength=(1-distance/radius)*18;
-
-            ball.body.applyImpulse(
-                new CANNON.Vec3(
-                    dx/distance*strength,
-                    dy/distance*strength+strength*0.3,
-                    dz/distance*strength
-                ),
-                ball.body.position
-            );
-
-        }
-
-    });
-
-}
-
-// ==================================
-// ENERGY ORB FRAGMENTS
-// ==================================
-
-function createEnergyFragments(position) {
-
-    for(let i=0;i<5;i++) {
-
-        const radius=0.2;
-
-        const mesh=new THREE.Mesh(
-            new THREE.SphereGeometry(radius,20,20),
-            new THREE.MeshStandardMaterial({
-                color:0x00cfff,
-                emissive:0x0088ff,
-                emissiveIntensity:3
-            })
-        );
-
-        mesh.position.copy(position);
-        scene.add(mesh);
-
-        const body=new CANNON.Body({
-            mass:0.35,
-            shape:new CANNON.Sphere(radius),
-            position:new CANNON.Vec3(
-                position.x,position.y,position.z
-            ),
-            linearDamping:0.02
-        });
-
-        const angle=(i/5)*Math.PI*2;
-
-        body.velocity.set(
-            Math.cos(angle)*12,
-            5,
-            Math.sin(angle)*12
-        );
-
-        world.addBody(body);
-
-        balls.push({
-            mesh,body,
-            type:"energyMini",
-            age:0,
-            absorbed:false,
-            active:false
-        });
-
-    }
-
-}
-
-// ==================================
-// THROW OBJECT
-// ==================================
-
-function throwObject() {
-
-    const selected=document.getElementById("object").value;
-    const data=objects[selected];
-
-    let geometry;
-    let shape;
-
-    if(data.shape==="box") {
-
-        const s=data.size;
-
-        geometry=new THREE.BoxGeometry(s*2,s*2,s*2);
-        shape=new CANNON.Box(new CANNON.Vec3(s,s,s));
-
-    } else if(data.shape==="cylinder") {
-
-        geometry=new THREE.CylinderGeometry(
-            data.radius,data.radius,data.height,24
-        );
-
-        shape=new CANNON.Cylinder(
-            data.radius,data.radius,data.height,24
-        );
-
-    } else {
-
-        geometry=new THREE.SphereGeometry(data.radius,32,32);
-        shape=new CANNON.Sphere(data.radius);
-
-    }
-
-    const mesh=new THREE.Mesh(
-        geometry,
-        new THREE.MeshStandardMaterial({
-            color:data.color,
-            metalness:selected==="steel"||selected==="gold"?0.8:0.1,
-            roughness:0.35,
-            emissive:data.emissive||0x000000,
-            emissiveIntensity:data.emissive?2:0
-        })
-    );
-
-    mesh.castShadow=true;
-    scene.add(mesh);
-
-    if(selected==="blackhole") makeBlackHole(mesh);
-
-    if(selected==="bomb") {
-
-        const fuse=new THREE.Mesh(
-            new THREE.SphereGeometry(0.12,12,12),
-            new THREE.MeshBasicMaterial({color:0xff5533})
-        );
-
-        fuse.position.set(0,0.5,0);
-        mesh.add(fuse);
-
-        mesh.add(new THREE.PointLight(0xff6622,1.5,3));
-
-    }
-
-    const direction=new THREE.Vector3();
-    camera.getWorldDirection(direction);
-
-    const start=camera.position.clone().add(
-        direction.clone().multiplyScalar(2)
-    );
-
-    mesh.position.copy(start);
-
-    const body=new CANNON.Body({
-        mass:data.mass,
-        shape,
-        position:new CANNON.Vec3(start.x,start.y,start.z),
-        linearDamping:0.05,
-        angularDamping:0.15
-    });
-
-    const power=Number(document.getElementById("power").value);
-
-    body.velocity.set(
-        direction.x*power,
-        direction.y*power,
-        direction.z*power
-    );
-
-    body.angularVelocity.set(2,2,2);
-
-    world.addBody(body);
-
-    const item={
-        mesh,body,
-        type:selected,
-        age:0,
-        active:false,
-        absorbed:false,
-        detonated:false
-    };
-
-    // ENERGY ORB
-
-    if(selected==="energy") {
-
-        body.addEventListener("collide",event=>{
-
-            if(item.absorbed) return;
-
-            const hit=blocks.some(
-                b=>b.body===event.body&&!b.absorbed
-            );
-
-            if(hit) {
-
-                item.absorbed=true;
-                mesh.visible=false;
-
-                createEnergyFragments(body.position);
-
-                world.removeBody(body);
-
-            }
-
-        });
-
-    }
-
-    // BLACK HOLE
-
-    if(selected==="blackhole") {
-
-        body.addEventListener("collide",event=>{
-
-            if(item.active||item.absorbed) return;
-
-            const hit=
-                blocks.some(b=>b.body===event.body&&!b.absorbed)||
-                balls.some(b=>b!==item&&b.body===event.body&&!b.absorbed);
-
-            if(!hit) return;
-
-            item.active=true;
-            item.age=0;
-
-            body.type=CANNON.Body.STATIC;
-            body.mass=0;
-            body.updateMassProperties();
-            body.velocity.setZero();
-            body.angularVelocity.setZero();
-
-            document.getElementById("status").textContent=
-                "BLACK HOLE ACTIVE!";
-
-        });
-
-    }
-
-    // BOMB
-
-    if(selected==="bomb") {
-
-        body.addEventListener("collide",event=>{
-
-            if(item.detonated) return;
-
-            const hitBuilding=blocks.some(
-                b=>b.body===event.body&&!b.absorbed
-            );
-
-            if(hitBuilding) {
-
-                item.detonated=true;
-
-                createExplosion(body.position);
-
-                item.absorbed=true;
-                scene.remove(mesh);
-                world.removeBody(body);
-
-                document.getElementById("status").textContent=
-                    "BOMB DETONATED!";
-
-            }
-
-        });
-
-    }
-
-    balls.push(item);
-
-    score++;
-
-    document.getElementById("score").textContent=score;
-
-}
-
-// ==================================
-// BLACK HOLE GRAVITY
-// ==================================
-
-function updateBlackHoles(delta) {
-
-    balls.forEach(hole=>{
-
-        if(hole.type!=="blackhole"||!hole.active||hole.absorbed) return;
-
-        hole.age+=delta;
-
-        if(hole.age>=10) {
-
-            hole.absorbed=true;
-
-            scene.remove(hole.mesh);
-            world.removeBody(hole.body);
-
-            document.getElementById("status").textContent=
-                "BLACK HOLE DISAPPEARED!";
-
-            return;
-
-        }
-
-        const center=hole.body.position;
-
-        hole.mesh.rotation.y+=delta*2.5;
-
-        const targets=[
-            ...blocks,
-            ...balls.filter(b=>b!==hole)
-        ];
-
-        targets.forEach(target=>{
-
-            if(target.absorbed) return;
-
-            const body=target.body;
-
-            if(body.type===CANNON.Body.STATIC) return;
-
-            const dx=center.x-body.position.x;
-            const dy=center.y-body.position.y;
-            const dz=center.z-body.position.z;
-
-            const distance=Math.sqrt(dx*dx+dy*dy+dz*dz);
-
-            if(distance<14&&distance>0.05) {
-
-                const strength=Math.min(100,65/(distance+0.5));
-
-                const force=body.mass*strength;
-
-                body.applyForce(
-                    new CANNON.Vec3(
-                        dx/distance*force,
-                        dy/distance*force,
-                        dz/distance*force
-                    ),
-                    body.position
-                );
-
-                const speed=body.velocity.length();
-
-                if(speed>35) {
-                    body.velocity.scale(35/speed,body.velocity);
-                }
-
-            }
-
-            if(distance<2) {
-                target.mesh.scale.setScalar(Math.max(0.05,distance/2));
-            }
-
-            if(distance<0.65) {
-
-                target.absorbed=true;
-
-                scene.remove(target.mesh);
-                world.removeBody(target.body);
-
-            }
-
-        });
-
-    });
-
-}
-
-// ==================================
-// EXPLOSION ANIMATION
-// ==================================
-
-function updateEffects(delta) {
-
-    effects.forEach(effect=>{
-
-        effect.age+=delta;
-
-        const progress=Math.min(
-            1,effect.age/effect.duration
-        );
-
-        const scale=0.5+progress*9;
-
-        effect.sphere.scale.setScalar(scale);
-        effect.ring.scale.setScalar(scale);
-
-        effect.sphere.material.opacity=0.8*(1-progress);
-        effect.ring.material.opacity=1-progress;
-
-    });
-
-    for(let i=effects.length-1;i>=0;i--) {
-
-        if(effects[i].age>=effects[i].duration) {
-
-            scene.remove(effects[i].sphere);
-            scene.remove(effects[i].ring);
-
-            effects.splice(i,1);
-
-        }
-
-    }
-
-}
-
-// ==================================
-// USER INTERFACE
-// ==================================
-
-document.getElementById("object").onchange=e=>{
-
-    const data=objects[e.target.value];
-
-    document.getElementById("description").textContent=
-        data.description;
-
-    document.getElementById("description").className=
-        e.target.value==="blackhole"||e.target.value==="bomb"
-        ?"special":"";
-
-};
-
-document.getElementById("power").oninput=e=>{
-
-    document.getElementById("powerText").textContent=
-        "Power: "+e.target.value;
-
-};
-
-// ==================================
-// RESET CITY
-// ==================================
-
-document.getElementById("reset").onclick=()=>{
-
-    blocks.forEach(b=>{
-        scene.remove(b.mesh);
-        world.removeBody(b.body);
-    });
-
-    balls.forEach(b=>{
-        scene.remove(b.mesh);
-        world.removeBody(b.body);
-    });
-
-    effects.forEach(e=>{
-        scene.remove(e.sphere);
-        scene.remove(e.ring);
-    });
-
-    blocks=[];
-    balls=[];
-    effects=[];
-
-    score=0;
-
-    document.getElementById("score").textContent=0;
-    document.getElementById("status").textContent="City rebuilt!";
-
-    buildCity();
-
-};
-
-// ==================================
-// CAMERA
-// ==================================
-
-let dragging=false;
-let moved=false;
-
-let startX=0;
-let startY=0;
-let previousX=0;
-let previousY=0;
-
-let angle=0.55;
-let elevation=0.35;
-let distance=38;
-
-function updateCamera() {
-
-    camera.position.set(
-        Math.sin(angle)*distance,
-        7+elevation*distance,
-        Math.cos(angle)*distance
-    );
-
-    camera.lookAt(0,6,0);
-
-}
-
-updateCamera();
-
-renderer.domElement.style.cursor="crosshair";
-renderer.domElement.style.touchAction="none";
-
-renderer.domElement.addEventListener("pointerdown",e=>{
-
-    if(e.button!==0) return;
-
-    dragging=true;
-    moved=false;
-
-    startX=previousX=e.clientX;
-    startY=previousY=e.clientY;
-
-    renderer.domElement.setPointerCapture(e.pointerId);
-
-});
-
-renderer.domElement.addEventListener("pointermove",e=>{
-
-    if(!dragging) return;
-
-    const dx=e.clientX-previousX;
-    const dy=e.clientY-previousY;
-
-    if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) {
-        moved=true;
-    }
-
-    if(moved) {
-
-        angle-=dx*0.005;
-
-        elevation=Math.max(
-            0.05,
-            Math.min(0.9,elevation+dy*0.003)
-        );
-
-        updateCamera();
-
-    }
-
-    previousX=e.clientX;
-    previousY=e.clientY;
-
-});
-
-renderer.domElement.addEventListener("pointerup",e=>{
-
-    if(!dragging) return;
-
-    if(!moved) throwObject();
-
-    dragging=false;
-
-});
-
-renderer.domElement.addEventListener("pointercancel",()=>{
-    dragging=false;
-});
-
-renderer.domElement.addEventListener("lostpointercapture",()=>{
-    dragging=false;
-});
-
-renderer.domElement.addEventListener("wheel",e=>{
-
-    distance=Math.max(
-        15,
-        Math.min(65,distance+e.deltaY*0.025)
-    );
-
-    updateCamera();
-
-},{passive:true});
-
-// ==================================
-// ANIMATION
-// ==================================
-
-const clock=new THREE.Clock();
+createParticles();
+resizeCanvas();
 
 function animate() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
 
-    requestAnimationFrame(animate);
+  ctx.clearRect(0, 0, w, h);
 
-    const delta=Math.min(clock.getDelta(),0.05);
+  const cx = w / 2;
+  const cy = h / 2;
+  const radius = Math.min(w, h) * .27;
 
-    world.step(1/60,delta,3);
+  rotation += .0025;
 
-    updateBlackHoles(delta);
-    updateEffects(delta);
+  // Outer holographic rings
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-rotation * .35);
 
-    blocks.forEach(b=>{
+  [1.12, 1.3].forEach((scale, i) => {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * scale, 0, Math.PI * 2);
+    ctx.setLineDash(i === 0 ? [7, 12] : [30, 20]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(0,230,255,${i === 0 ? .2 : .12})`;
+    ctx.stroke();
+  });
 
-        if(b.absorbed) return;
+  ctx.restore();
 
-        b.mesh.position.copy(b.body.position);
-        b.mesh.quaternion.copy(b.body.quaternion);
+  // Particle sphere
+  const talking = canvas.dataset.talking === "true";
+  const scale = talking ? 1.025 : 1;
 
-    });
+  const projected = [];
 
-    balls.forEach(b=>{
+  for (const p of particles) {
+    const x = p.x * Math.cos(rotation) - p.z * Math.sin(rotation);
+    const z = p.x * Math.sin(rotation) + p.z * Math.cos(rotation);
+    const y = p.y;
 
-        if(b.absorbed) return;
+    const perspective = 3 / (3 + z);
+    const px = cx + x * radius * scale * perspective;
+    const py = cy + y * radius * scale * perspective;
 
-        b.mesh.position.copy(b.body.position);
-        b.mesh.quaternion.copy(b.body.quaternion);
+    projected.push({px, py, z, size:p.size, alpha:p.alpha});
+  }
 
-        if(b.type==="energyMini") {
+  projected.sort((a,b) => a.z - b.z);
 
-            b.age+=delta;
+  for (const p of projected) {
+    const depth = (p.z + 1) / 2;
 
-            if(b.age>8) {
+    ctx.beginPath();
+    ctx.arc(p.px, p.py, p.size * (0.65 + depth * .5), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(105,220,255,${p.alpha * (.35 + depth * .6)})`;
+    ctx.shadowBlur = 5;
+    ctx.shadowColor = "#00cfff";
+    ctx.fill();
+  }
 
-                b.absorbed=true;
+  ctx.shadowBlur = 0;
 
-                scene.remove(b.mesh);
-                world.removeBody(b.body);
+  // Core glow
+  const glow = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.2);
+  glow.addColorStop(0,"rgba(0,100,255,.035)");
+  glow.addColorStop(1,"rgba(0,150,255,0)");
 
-            }
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,w,h);
 
-        }
-
-    });
-
-    renderer.render(scene,camera);
-
+  requestAnimationFrame(animate);
 }
-
-// ==================================
-// RESIZE
-// ==================================
-
-window.addEventListener("resize",()=>{
-
-    camera.aspect=window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
-
-});
 
 animate();
 
-document.getElementById("loading").style.display="none";
-
-console.log("CITY CRUSHER 3D READY!");
-
+addLog("JARVIS", "Voice recognition initialized.");
+addLog("JARVIS", "Holographic core online.");
 </script>
 
 </body>
