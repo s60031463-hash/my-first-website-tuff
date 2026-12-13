@@ -12,8 +12,8 @@
 body {
     margin: 0;
     overflow: hidden;
-    background: #101827;
     font-family: Arial, sans-serif;
+    background: #9bc8e8;
     color: white;
 }
 
@@ -21,47 +21,52 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
-    z-index: 10;
-    background: rgba(15,23,42,.85);
+    z-index: 5;
+    background: #101827ed;
     padding: 20px;
-    border: 1px solid #34445c;
     border-radius: 16px;
-    width: 245px;
-    backdrop-filter: blur(12px);
+    width: 250px;
+    border: 1px solid #45536b;
 }
 
-h2 { margin: 0 0 6px; }
-p { color: #aabbd0; font-size: 13px; }
+h2 { margin-top: 0; }
+p { color: #b8c7d9; font-size: 14px; }
 
 button {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
+    margin-top: 10px;
     border: 0;
     border-radius: 9px;
     background: #38bdf8;
-    color: #071827;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
 }
 
 button:hover { background: #7dd3fc; }
 
-#power {
-    width: 100%;
-    accent-color: #38bdf8;
-}
+#power { width: 100%; }
 
 #info {
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: #101827dd;
-    padding: 12px 20px;
+    background: #101827ed;
+    padding: 14px;
     border-radius: 12px;
     font-size: 13px;
-    white-space: nowrap;
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+}
+
+#error {
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    color: #ffb4b4;
+    z-index: 10;
 }
 </style>
 </head>
@@ -74,124 +79,141 @@ button:hover { background: #7dd3fc; }
 
     <p>THROW POWER</p>
     <input id="power" type="range" min="10" max="40" value="25">
-
     <p id="powerText">Power: 25</p>
 
-    <button onclick="throwBall()">THROW OBJECT</button>
-    <button onclick="resetWorld()">RESET BUILDING</button>
+    <button id="throw">THROW OBJECT</button>
+    <button id="reset">RESET BUILDING</button>
 
     <p>Objects thrown: <span id="score">0</span></p>
 </div>
 
 <div id="info">
-    Click and drag to rotate camera · Scroll to zoom · Click THROW OBJECT
+    Drag to rotate · Scroll to zoom · Throw objects at the building
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"></script>
+<div id="error"></div>
 
-<script>
+<script type="module">
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+import * as CANNON from
+'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
+
+// SCENE
+
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc8e8);
 scene.fog = new THREE.Fog(0x9bc8e8, 35, 90);
 
 const camera = new THREE.PerspectiveCamera(
-    65, window.innerWidth/window.innerHeight, 0.1, 200
+    65, window.innerWidth / window.innerHeight, 0.1, 200
 );
 
-camera.position.set(13, 11, 19);
-camera.lookAt(0, 3, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
 document.body.appendChild(renderer.domElement);
 
-// Lighting
-scene.add(new THREE.HemisphereLight(0xffffff,0x526477,2));
+// LIGHTING
 
-const sun = new THREE.DirectionalLight(0xffffff,2.5);
-sun.position.set(-10,20,10);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x526477, 2));
+
+const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+sun.position.set(-10, 20, 10);
 sun.castShadow = true;
 scene.add(sun);
 
-// Physics world
+// PHYSICS
+
 const world = new CANNON.World({
-    gravity: new CANNON.Vec3(0,-9.82,0)
+    gravity: new CANNON.Vec3(0, -9.82, 0)
 });
 
 world.broadphase = new CANNON.SAPBroadphase(world);
 world.allowSleep = true;
 
-// Ground
-const groundGeo = new THREE.BoxGeometry(100,1,100);
-const groundMat = new THREE.MeshStandardMaterial({
-    color:0x42566a,
-    roughness:0.9
-});
+// GROUND
 
-const ground = new THREE.Mesh(groundGeo,groundMat);
-ground.position.y=-0.5;
-ground.receiveShadow=true;
+const ground = new THREE.Mesh(
+    new THREE.BoxGeometry(100, 1, 100),
+    new THREE.MeshStandardMaterial({ color: 0x52677b })
+);
+
+ground.position.y = -0.5;
+ground.receiveShadow = true;
 scene.add(ground);
 
 const groundBody = new CANNON.Body({
-    mass:0,
-    shape:new CANNON.Box(new CANNON.Vec3(50,0.5,50)),
-    position:new CANNON.Vec3(0,-0.5,0)
+    mass: 0,
+    shape: new CANNON.Box(
+        new CANNON.Vec3(50, 0.5, 50)
+    ),
+    position: new CANNON.Vec3(0, -0.5, 0)
 });
+
 world.addBody(groundBody);
 
-// Building blocks
+// BUILDING
+
 let blocks = [];
 let balls = [];
 
-function addBlock(x,y,z) {
-    const size = 1;
-    const geometry = new THREE.BoxGeometry(size,size,size);
+function addBlock(x, y, z) {
 
     const colors = [
-        0x38bdf8,0x818cf8,0xa78bfa,
-        0x22c55e,0xfbbf24
+        0x38bdf8,
+        0x818cf8,
+        0xa78bfa,
+        0x22c55e,
+        0xfbbf24
     ];
 
-    const material = new THREE.MeshStandardMaterial({
-        color:colors[Math.floor(Math.random()*colors.length)]
-    });
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        new THREE.MeshStandardMaterial({
+            color: colors[Math.floor(Math.random() * colors.length)]
+        })
+    );
 
-    const mesh = new THREE.Mesh(geometry,material);
-    mesh.castShadow=true;
-    mesh.receiveShadow=true;
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     scene.add(mesh);
 
     const body = new CANNON.Body({
-        mass:1,
-        shape:new CANNON.Box(
-            new CANNON.Vec3(.5,.5,.5)
+        mass: 1,
+        shape: new CANNON.Box(
+            new CANNON.Vec3(0.5, 0.5, 0.5)
         ),
-        position:new CANNON.Vec3(x,y,z),
-        linearDamping:.15,
-        angularDamping:.2
+        position: new CANNON.Vec3(x, y, z),
+        linearDamping: 0.15,
+        angularDamping: 0.2
     });
 
-    body.sleepSpeedLimit=.2;
+    body.sleepSpeedLimit = 0.2;
     world.addBody(body);
 
-    blocks.push({mesh,body});
+    blocks.push({ mesh, body });
 }
 
-// Build a tower
 function buildBuilding() {
-    for(let y=0;y<7;y++) {
-        for(let x=0;x<4;x++) {
-            for(let z=0;z<3;z++) {
+
+    for (let y = 0; y < 7; y++) {
+        for (let x = 0; x < 4; x++) {
+            for (let z = 0; z < 3; z++) {
+
                 addBlock(
-                    x-1.5,
-                    y+0.5,
-                    z-1
+                    x - 1.5,
+                    y + 0.5,
+                    z - 1
                 );
+
             }
         }
     }
@@ -199,164 +221,197 @@ function buildBuilding() {
 
 buildBuilding();
 
-// Throwing objects
-let score=0;
+// THROW OBJECT
+
+let score = 0;
 
 function throwBall() {
-    const power=Number(document.getElementById("power").value);
 
-    const radius=.45;
+    const power = Number(
+        document.getElementById('power').value
+    );
 
-    const mesh=new THREE.Mesh(
-        new THREE.SphereGeometry(radius,24,24),
+    const radius = 0.45;
+
+    const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(radius, 24, 24),
         new THREE.MeshStandardMaterial({
-            color:0xff653d,
-            metalness:.3,
-            roughness:.3
+            color: 0xff653d,
+            metalness: 0.3,
+            roughness: 0.3
         })
     );
 
-    mesh.castShadow=true;
+    mesh.castShadow = true;
 
-    // Start in front of the camera
-    const direction=new THREE.Vector3();
+    const direction = new THREE.Vector3();
     camera.getWorldDirection(direction);
 
-    const start=new THREE.Vector3(
-        camera.position.x,
-        camera.position.y,
-        camera.position.z
-    ).add(direction.clone().multiplyScalar(2));
+    const start = camera.position.clone().add(
+        direction.clone().multiplyScalar(2)
+    );
 
     mesh.position.copy(start);
     scene.add(mesh);
 
-    const body=new CANNON.Body({
-        mass:5,
-        shape:new CANNON.Sphere(radius),
-        position:new CANNON.Vec3(start.x,start.y,start.z),
-        linearDamping:.05
+    const body = new CANNON.Body({
+        mass: 5,
+        shape: new CANNON.Sphere(radius),
+        position: new CANNON.Vec3(
+            start.x, start.y, start.z
+        ),
+        linearDamping: 0.05
     });
 
     body.velocity.set(
-        direction.x*power,
-        direction.y*power,
-        direction.z*power
+        direction.x * power,
+        direction.y * power,
+        direction.z * power
     );
 
-    body.angularVelocity.set(2,2,2);
-    body.collisionResponse=true;
+    body.angularVelocity.set(2, 2, 2);
 
     world.addBody(body);
-    balls.push({mesh,body});
+
+    balls.push({ mesh, body });
 
     score++;
-    document.getElementById("score").textContent=score;
+    document.getElementById('score').textContent = score;
 }
 
+// RESET
+
 function resetWorld() {
-    blocks.forEach(b=>{
+
+    blocks.forEach(b => {
         scene.remove(b.mesh);
         world.removeBody(b.body);
     });
 
-    balls.forEach(b=>{
+    balls.forEach(b => {
         scene.remove(b.mesh);
         world.removeBody(b.body);
     });
 
-    blocks=[];
-    balls=[];
-    score=0;
+    blocks = [];
+    balls = [];
+    score = 0;
 
-    document.getElementById("score").textContent=score;
+    document.getElementById('score').textContent = 0;
 
     buildBuilding();
 }
 
-// Power display
-document.getElementById("power").addEventListener("input",e=>{
-    document.getElementById("powerText").textContent=
-        "Power: "+e.target.value;
-});
+document.getElementById('throw').onclick = throwBall;
+document.getElementById('reset').onclick = resetWorld;
 
-// Camera controls
-let dragging=false;
-let previousX=0;
-let previousY=0;
+document.getElementById('power').oninput = e => {
+    document.getElementById('powerText').textContent =
+        'Power: ' + e.target.value;
+};
 
-let angle=Math.PI/4;
-let elevation=.5;
-let distance=23;
+// CAMERA
+
+let dragging = false;
+let previousX = 0;
+let previousY = 0;
+
+let angle = Math.PI / 4;
+let elevation = 0.5;
+let distance = 23;
 
 function updateCamera() {
+
     camera.position.set(
-        Math.sin(angle)*distance,
-        6+elevation*distance,
-        Math.cos(angle)*distance
+        Math.sin(angle) * distance,
+        6 + elevation * distance,
+        Math.cos(angle) * distance
     );
-    camera.lookAt(0,3,0);
+
+    camera.lookAt(0, 3, 0);
 }
-
-renderer.domElement.addEventListener("pointerdown",e=>{
-    dragging=true;
-    previousX=e.clientX;
-    previousY=e.clientY;
-});
-
-window.addEventListener("pointerup",()=>dragging=false);
-
-window.addEventListener("pointermove",e=>{
-    if(!dragging)return;
-
-    angle-=(e.clientX-previousX)*.005;
-    elevation=Math.max(.05,Math.min(.9,
-        elevation+(e.clientY-previousY)*.003
-    ));
-
-    previousX=e.clientX;
-    previousY=e.clientY;
-    updateCamera();
-});
-
-window.addEventListener("wheel",e=>{
-    distance=Math.max(9,Math.min(45,distance+e.deltaY*.02));
-    updateCamera();
-});
 
 updateCamera();
 
-// Animation
-const clock=new THREE.Clock();
+renderer.domElement.addEventListener('pointerdown', e => {
+    dragging = true;
+    previousX = e.clientX;
+    previousY = e.clientY;
+});
+
+window.addEventListener('pointerup', () => {
+    dragging = false;
+});
+
+window.addEventListener('pointermove', e => {
+
+    if (!dragging) return;
+
+    angle -= (e.clientX - previousX) * 0.005;
+
+    elevation = Math.max(0.05, Math.min(
+        0.9,
+        elevation + (e.clientY - previousY) * 0.003
+    ));
+
+    previousX = e.clientX;
+    previousY = e.clientY;
+
+    updateCamera();
+});
+
+window.addEventListener('wheel', e => {
+
+    distance = Math.max(
+        9,
+        Math.min(45, distance + e.deltaY * 0.02)
+    );
+
+    updateCamera();
+});
+
+// ANIMATION
+
+const clock = new THREE.Clock();
 
 function animate() {
+
     requestAnimationFrame(animate);
 
-    const delta=Math.min(clock.getDelta(),.05);
+    const delta = Math.min(clock.getDelta(), 0.05);
 
-    world.step(1/60,delta,3);
+    world.step(1 / 60, delta, 3);
 
-    blocks.forEach(b=>{
+    blocks.forEach(b => {
         b.mesh.position.copy(b.body.position);
         b.mesh.quaternion.copy(b.body.quaternion);
     });
 
-    balls.forEach(b=>{
+    balls.forEach(b => {
         b.mesh.position.copy(b.body.position);
         b.mesh.quaternion.copy(b.body.quaternion);
     });
 
-    renderer.render(scene,camera);
+    renderer.render(scene, camera);
 }
 
 animate();
 
-// Responsive screen
-window.addEventListener("resize",()=>{
-    camera.aspect=window.innerWidth/window.innerHeight;
+// RESIZE
+
+window.addEventListener('resize', () => {
+
+    camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
 });
+
+console.log('BLOCK BREAKER 3D LOADED!');
+
 </script>
 </body>
 </html>
